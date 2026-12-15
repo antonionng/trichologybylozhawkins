@@ -396,11 +396,6 @@ export function buildCourseJsonLd({
       name: providerName,
       url: siteUrl,
     },
-    instructor: {
-      "@type": "Person",
-      "@id": `${siteUrl}#person`,
-      name: BRAND_NAME,
-    },
     offers:
       offerPrice == null
         ? undefined
