@@ -45,7 +45,7 @@ export function SiteFooter() {
           <p className="text-sm leading-relaxed text-brand-graphite/65">
             Chair-side trichology training for UK stylists and salon owners. Consultations in Knutsford.
           </p>
-          <p className="text-sm text-brand-graphite/60">{formatClinicAddress()}</p>
+          <p className="text-sm text-[#3A342C]">{formatClinicAddress()}</p>
           <div className="flex flex-wrap gap-3">
             <ButtonLink href="/clinic" size="sm" variant="ghost" className="mt-2 w-fit">
               Clinic
