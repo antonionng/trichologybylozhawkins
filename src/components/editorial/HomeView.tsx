@@ -52,7 +52,7 @@ export function HomeView({
               <em className="font-serif italic text-brand-navy">stylists</em>
               <span className="salmon-stop">.</span>
             </h1>
-            <p className="max-w-lg text-base leading-relaxed text-brand-graphite/75 sm:text-lg">
+            <p className="max-w-lg text-base leading-relaxed text-[#3A342C] sm:text-lg">
               A clinical course for UK hairdressers and salon owners, taught by Lorraine Hawkins, trichologist.
               Learn how to read a scalp at the chair, explain what you see, and know when to refer.
             </p>
@@ -106,7 +106,7 @@ export function HomeView({
               Begin with the essentials
               <span className="salmon-stop">.</span>
             </h2>
-            <p className="max-w-sm text-sm leading-relaxed text-brand-graphite/70">
+            <p className="max-w-sm text-sm leading-relaxed text-[#3A342C]">
               Salon Trichology Essentials is the starting point for stylists who want a clear chair-side method, without a long qualification.
             </p>
           </div>
@@ -120,7 +120,7 @@ export function HomeView({
                 <span className="block font-serif text-3xl leading-none group-hover:text-brand-navy">
                   {essentials?.title ?? "Salon Trichology Essentials"}
                 </span>
-                <span className="mt-2 block max-w-xl text-sm leading-relaxed text-brand-graphite/65">
+                <span className="mt-2 block max-w-xl text-sm leading-relaxed text-[#3A342C]">
                   {essentials?.subtitle ||
                     "Essential hair and scalp knowledge for stylists and salon teams."}
                 </span>
@@ -143,7 +143,7 @@ export function HomeView({
                     {course.title}
                   </span>
                   {course.subtitle ? (
-                    <span className="mt-2 block text-sm text-brand-graphite/60">{course.subtitle}</span>
+                    <span className="mt-2 block text-sm text-[#3A342C]">{course.subtitle}</span>
                   ) : null}
                 </span>
                 <span className="font-mono text-sm tracking-[0.14em]">{money(course.price) ?? "View"}</span>
@@ -165,7 +165,7 @@ export function HomeView({
             <div>
               <h2 className="font-serif text-3xl leading-none">{quiz.title}</h2>
               {quiz.description ? (
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-brand-graphite/70">{quiz.description}</p>
+                <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#3A342C]">{quiz.description}</p>
               ) : null}
             </div>
             <Link
@@ -208,7 +208,7 @@ export function HomeView({
                 <span>
                   <span className="block font-serif text-2xl leading-tight group-hover:text-brand-navy">{post.title}</span>
                   {post.excerpt ? (
-                    <span className="mt-2 block max-w-2xl text-sm leading-relaxed text-brand-graphite/65 line-clamp-2">
+                    <span className="mt-2 block max-w-2xl text-sm leading-relaxed text-[#3A342C] line-clamp-2">
                       {post.excerpt}
                     </span>
                   ) : null}
@@ -227,7 +227,7 @@ export function HomeView({
               Consultations in Knutsford
               <span className="salmon-stop">.</span>
             </h2>
-            <p className="text-sm leading-relaxed text-brand-graphite/70">
+            <p className="text-sm leading-relaxed text-[#3A342C]">
               In-person hair and scalp consultations at {formatClinicAddress()}. Training for salon teams stays online, and in the room when you book a workshop.
             </p>
           </div>
