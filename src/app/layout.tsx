@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans, Inter, Gentium_Plus } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { SiteHeader } from "@/components/navigation/SiteHeader";
 import { SiteFooter } from "@/components/navigation/SiteFooter";
@@ -26,9 +26,34 @@ const ChatWidget = dynamic(
   { ssr: false }
 );
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const dmSans = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-dm-sans", display: "swap" });
-const gentium = Gentium_Plus({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-gentium", display: "swap" });
+const inter = localFont({
+  src: "../fonts/Inter-Regular.ttf",
+  variable: "--font-inter",
+  display: "swap",
+  weight: "100 900",
+});
+const dmSans = localFont({
+  src: "../fonts/DMSans-Variable.ttf",
+  variable: "--font-dm-sans",
+  display: "swap",
+  weight: "100 1000",
+});
+const dmMono = localFont({
+  src: [
+    { path: "../fonts/DMMono-Regular.ttf", weight: "400", style: "normal" },
+    { path: "../fonts/DMMono-Medium.ttf", weight: "500", style: "normal" },
+  ],
+  variable: "--font-dm-mono",
+  display: "swap",
+});
+const instrument = localFont({
+  src: [
+    { path: "../fonts/InstrumentSerif-Regular.ttf", weight: "400", style: "normal" },
+    { path: "../fonts/InstrumentSerif-Italic.ttf", weight: "400", style: "italic" },
+  ],
+  variable: "--font-instrument",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: getSiteUrlObject(),
@@ -98,7 +123,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const session = await getCurrentSession();
 
   return (
-    <html lang="en-GB" className={`${inter.variable} ${dmSans.variable} ${gentium.variable}`}>
+    <html lang="en-GB" className={`${inter.variable} ${dmSans.variable} ${dmMono.variable} ${instrument.variable}`}>
       <body>
         <JsonLd data={buildWebsiteJsonLd()} />
         <JsonLd data={buildOrganizationJsonLd()} />
