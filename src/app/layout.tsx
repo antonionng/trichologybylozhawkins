@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Mono, DM_Sans, Instrument_Serif, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { SiteHeader } from "@/components/navigation/SiteHeader";
 import { SiteFooter } from "@/components/navigation/SiteFooter";
@@ -26,13 +26,31 @@ const ChatWidget = dynamic(
   { ssr: false }
 );
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const dmSans = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-dm-sans", display: "swap" });
-const dmMono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-dm-mono", display: "swap" });
-const instrument = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
+const inter = localFont({
+  src: "../fonts/Inter-Regular.ttf",
+  variable: "--font-inter",
+  display: "swap",
+  weight: "100 900",
+});
+const dmSans = localFont({
+  src: "../fonts/DMSans-Variable.ttf",
+  variable: "--font-dm-sans",
+  display: "swap",
+  weight: "100 1000",
+});
+const dmMono = localFont({
+  src: [
+    { path: "../fonts/DMMono-Regular.ttf", weight: "400", style: "normal" },
+    { path: "../fonts/DMMono-Medium.ttf", weight: "500", style: "normal" },
+  ],
+  variable: "--font-dm-mono",
+  display: "swap",
+});
+const instrument = localFont({
+  src: [
+    { path: "../fonts/InstrumentSerif-Regular.ttf", weight: "400", style: "normal" },
+    { path: "../fonts/InstrumentSerif-Italic.ttf", weight: "400", style: "italic" },
+  ],
   variable: "--font-instrument",
   display: "swap",
 });
