@@ -18,6 +18,7 @@ import { videoDetailFallbacks, videoLessons, VIDEO_HERO_PLACEHOLDER_BY_SLUG, VID
 import { getTopicAccent } from "@/lib/topicAccents";
 import { ArticleCta } from "@/components/sections/ArticleCta";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { parseDisplayedPrice } from "@/lib/prices";
 import {
   buildBreadcrumbJsonLd,
   buildCourseJsonLd,
@@ -270,6 +271,11 @@ export default async function VideoDetailPage({
           name: currentVideo.title,
           description: currentVideo.intro ?? currentVideo.headline ?? `${currentVideo.title} by Lorraine Hawkins.`,
           image: currentVideo.heroUrl,
+          price:
+            currentVideo.dbAmount ??
+            parseDisplayedPrice(currentVideo.priceLabel)?.price,
+          priceCurrency: currentVideo.dbCurrency || "GBP",
+          courseMode: "Online",
         })}
       />
       <JsonLd

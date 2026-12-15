@@ -2,21 +2,24 @@ export const dynamic = "force-dynamic";
 
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Image from "next/image";
-import { prisma } from "@/server/db/client";
 import { PageSection } from "@/components/layout/PageSection";
 import { Container } from "@/components/layout/Container";
 import { Surface } from "@/components/layout/Surface";
 import { ConsultationCta } from "@/components/sections/ConsultationCta";
 import { ArticleCta } from "@/components/sections/ArticleCta";
 import { ButtonLink } from "@/components/ui/Button";
+import { LinkedText } from "@/components/content/LinkedText";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { blogHighlights } from "@/lib/content";
+import { extractArticleFaqs } from "@/lib/blogCatalog";
 import {
   buildArticleJsonLd,
   buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
   buildPageMetadata,
 } from "@/lib/seo";
+import { getPublishedBlogPost } from "@/server/content/publishedBlog";
+
+export { mapContentSlotToArticle } from "@/lib/blogCatalog";
 
 /* ─── Hardcoded fallback posts ─── */
 
@@ -122,118 +125,42 @@ type ContentSection = {
   items?: string[];
 };
 
-type ContentSlotArticleRecord = {
-  id: string;
+type ArticleRecord = {
   title: string;
-  brief: string | null;
-  createdAt: Date;
-  publishedAt: Date | null;
-  metadata: unknown;
-  assets: Array<{
-    type: string;
-    mediaUrl?: string | null;
-    variants?: Array<{
-      copy?: string | null;
-    }>;
-  }>;
+  category: string;
+  published: string;
+  modified: string;
+  readTime: string;
+  excerpt: string;
+  heroImage?: string;
+  content: ContentSection[];
 };
 
-async function getArticleFromCms(slug: string) {
+async function getPostBySlug(slug: string): Promise<ArticleRecord | null> {
   try {
-    const collection = await prisma.collection.findUnique({
-      where: { slug: "blog-posts" },
-    });
-    if (!collection) return null;
-
-    const entry = await prisma.entry.findFirst({
-      where: {
-        collectionId: collection.id,
-        slug,
-        status: "PUBLISHED",
-      },
-      include: {
-        mediaLinks: { include: { media: true } },
-      },
-    });
-    if (!entry) return null;
-
-    const meta = (entry.meta ?? {}) as Record<string, any>;
-    const content = (entry.content ?? { sections: [] }) as {
-      sections: ContentSection[];
-    };
-
-    return {
-      title: entry.title,
-      category: meta.category || "Article",
-      published: entry.publishedAt
-        ? entry.publishedAt.toISOString().slice(0, 10)
-        : entry.createdAt.toISOString().slice(0, 10),
-      readTime: meta.readTime || "5 min read",
-      excerpt: entry.summary || "",
-      heroImage: meta.heroImage || "",
-      content: content.sections || [],
-    };
+    const post = await getPublishedBlogPost(slug);
+    if (post) {
+      return {
+        title: post.title,
+        category: post.category,
+        published: post.published,
+        modified: post.modified.toISOString(),
+        readTime: post.readTime,
+        excerpt: post.excerpt,
+        heroImage: post.heroImage || "",
+        content: post.sections,
+      };
+    }
   } catch {
-    return null;
+    // Fall back to the bundled articles when the CMS is unavailable.
   }
-}
 
-const splitCopyIntoSections = (copy: string) =>
-  copy
-    .split(/\n{2,}/g)
-    .map((chunk) => chunk.trim())
-    .filter(Boolean)
-    .map((text) => ({ type: "paragraph", text }));
-
-export function mapContentSlotToArticle(slot: ContentSlotArticleRecord) {
-  const meta = (slot.metadata ?? {}) as Record<string, any>;
-  const copyAsset = slot.assets.find((asset) => asset.type === "COPY");
-  const primaryVariant = copyAsset?.variants?.[0];
-  const sections = primaryVariant?.copy
-    ? splitCopyIntoSections(primaryVariant.copy)
-    : slot.brief
-      ? [{ type: "paragraph", text: slot.brief }]
-      : [];
-  const imageAsset = slot.assets.find((asset) => asset.type === "IMAGE" && asset.mediaUrl);
-
+  const fallback = blogPosts[slug];
+  if (!fallback) return null;
   return {
-    title: slot.title,
-    category: meta.category || "Article",
-    published: (slot.publishedAt ?? slot.createdAt).toISOString().slice(0, 10),
-    readTime: meta.readTime || "5 min read",
-    excerpt: slot.brief || meta.excerpt || "",
-    heroImage: meta.heroImage || imageAsset?.mediaUrl || "",
-    content: sections,
+    ...fallback,
+    modified: `${fallback.published}T00:00:00.000Z`,
   };
-}
-
-async function getArticleFromContentSlot(slug: string) {
-  try {
-    const slots = await prisma.contentSlot.findMany({
-      where: { channel: "BLOG", status: "PUBLISHED" },
-      include: {
-        assets: {
-          orderBy: { createdAt: "asc" },
-          include: {
-            variants: {
-              orderBy: { createdAt: "asc" },
-            },
-          },
-        },
-      },
-      orderBy: { publishedAt: "desc" },
-      take: 100,
-    });
-
-    const slot = slots.find((item) => {
-      const meta = (item.metadata ?? {}) as Record<string, any>;
-      return (meta.slug || item.id) === slug;
-    });
-
-    return slot ? mapContentSlotToArticle(slot as ContentSlotArticleRecord) : null;
-  } catch {
-    return null;
-  }
 }
 
 /* ─── Helpers ─── */
@@ -247,12 +174,6 @@ function formatPublishedDate(isoDate: string) {
   const monthIndex = Number(month) - 1;
   const monthLabel = monthNames[monthIndex] ?? month;
   return `${(day ?? "01").padStart(2, "0")} ${monthLabel} ${year}`;
-}
-
-async function getPostBySlug(slug: string) {
-  const cmsPost = await getArticleFromCms(slug);
-  const slotPost = cmsPost ? null : await getArticleFromContentSlot(slug);
-  return cmsPost || slotPost || blogPosts[slug] || null;
 }
 
 /* ─── Page ─── */
@@ -281,6 +202,7 @@ export async function generateMetadata({ params }: BlogPostProps): Promise<Metad
     imagePath: post.heroImage || undefined,
     openGraphType: "article",
     publishedTime: post.published,
+    modifiedTime: post.modified,
   });
 }
 
@@ -292,6 +214,8 @@ export default async function BlogPost({ params }: BlogPostProps) {
     notFound();
   }
 
+  const faqs = extractArticleFaqs(post.content);
+
   return (
     <>
       <JsonLd
@@ -301,8 +225,12 @@ export default async function BlogPost({ params }: BlogPostProps) {
           description: post.excerpt,
           image: post.heroImage,
           datePublished: post.published,
+          dateModified: post.modified,
         })}
       />
+      {faqs.length > 0 ? (
+        <JsonLd data={buildFaqJsonLd(`/blog/${slug}`, faqs)} />
+      ) : null}
       <JsonLd
         data={buildBreadcrumbJsonLd(`/blog/${slug}`, [
           { name: "Home", path: "/" },
@@ -363,7 +291,7 @@ export default async function BlogPost({ params }: BlogPostProps) {
                           key={index}
                           className="text-base leading-relaxed text-brand-graphite/80"
                         >
-                          {section.text}
+                          {section.text ? <LinkedText text={section.text} /> : null}
                         </p>
                       );
                     }
@@ -396,7 +324,7 @@ export default async function BlogPost({ params }: BlogPostProps) {
                               className="flex gap-3 text-base leading-relaxed text-brand-graphite/80"
                             >
                               <span className="mt-2 inline-flex h-1.5 w-1.5 flex-none rounded-full bg-brand-salmon/60" />
-                              <span>{item}</span>
+                              <span>{item ? <LinkedText text={item} /> : null}</span>
                             </li>
                           ))}
                         </ul>
@@ -409,7 +337,7 @@ export default async function BlogPost({ params }: BlogPostProps) {
                           className="my-8 rounded-lg border-l-4 border-brand-salmon/60 bg-brand-salmon/5 p-6"
                         >
                           <p className="text-base italic leading-relaxed text-brand-graphite/90">
-                            {section.text}
+                            {section.text ? <LinkedText text={section.text} /> : null}
                           </p>
                         </div>
                       );

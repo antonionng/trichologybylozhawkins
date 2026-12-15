@@ -1,7 +1,10 @@
 import type { MetadataRoute } from "next";
-import { prisma } from "@/server/db/client";
-import { getSiteUrl } from "@/lib/seo";
 import { blogHighlights } from "@/lib/content";
+import { keyPublicPages } from "@/lib/publicPages";
+import { getSiteUrl } from "@/lib/seo";
+import { loadDiscoveryCatalog } from "@/server/content/discoveryCatalog";
+
+export const dynamic = "force-dynamic";
 
 type SitemapItem = MetadataRoute.Sitemap[number];
 
@@ -18,19 +21,18 @@ function addEntry(
 ) {
   const url = toUrl(path);
   const existing = entries.get(url);
-  const normalizedLastModified = lastModified ?? new Date();
+  const nextDate = lastModified ? new Date(lastModified) : null;
   const existingDate = existing?.lastModified ? new Date(existing.lastModified) : null;
-  const nextDate = normalizedLastModified ? new Date(normalizedLastModified) : null;
   const mergedLastModified =
     existingDate && nextDate
       ? existingDate > nextDate
         ? existingDate
         : nextDate
-      : existing?.lastModified ?? normalizedLastModified;
+      : nextDate ?? existingDate ?? undefined;
 
   entries.set(url, {
-    url: toUrl(path),
-    lastModified: mergedLastModified,
+    url,
+    ...(mergedLastModified ? { lastModified: mergedLastModified } : {}),
     priority: priority ?? existing?.priority,
     changeFrequency: changeFrequency ?? existing?.changeFrequency,
   });
@@ -39,112 +41,46 @@ function addEntry(
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries = new Map<string, SitemapItem>();
 
-  addEntry(entries, "/", new Date(), 1, "weekly");
-  addEntry(entries, "/about", new Date(), 0.8, "monthly");
-  addEntry(entries, "/services", new Date(), 0.9, "monthly");
-  addEntry(entries, "/clinic", new Date(), 0.9, "monthly");
-  addEntry(entries, "/contact", new Date(), 0.8, "monthly");
-  addEntry(entries, "/education", new Date(), 0.95, "weekly");
-  addEntry(entries, "/education/videos", new Date(), 0.9, "weekly");
-  addEntry(entries, "/education/workshops", new Date(), 0.85, "weekly");
-  addEntry(entries, "/education/conditions", new Date(), 0.85, "weekly");
-  addEntry(entries, "/blog", new Date(), 0.9, "weekly");
-  addEntry(entries, "/shop", new Date(), 0.75, "weekly");
-  addEntry(entries, "/privacy", new Date(), 0.2, "yearly");
-  addEntry(entries, "/terms", new Date(), 0.2, "yearly");
-  addEntry(entries, "/cookies", new Date(), 0.2, "yearly");
-  blogHighlights.forEach((entry) => {
-    addEntry(entries, `/blog/${entry.slug}`, entry.published, 0.72, "monthly");
+  keyPublicPages.forEach((page) => {
+    addEntry(entries, page.path, undefined, page.priority, page.changeFrequency);
   });
 
   try {
-    const [
-      courses,
-      videos,
-      workshops,
-      conditions,
-      products,
-      quizzes,
-      blogCollection,
-      blogSlots,
-    ] = await Promise.all([
-      prisma.course.findMany({
-        where: {
-          status: "PUBLISHED",
-          slug: { not: "academy-quizzes" },
-          NOT: { slug: { startsWith: "test-live-" } },
-        },
-        select: { slug: true, updatedAt: true },
-      }),
-      prisma.videoProduct.findMany({
-        where: { status: "PUBLISHED", NOT: { slug: { startsWith: "test-live-" } } },
-        select: { slug: true, updatedAt: true },
-      }),
-      prisma.workshop.findMany({
-        where: { status: "PUBLISHED" },
-        select: { slug: true, updatedAt: true },
-      }),
-      prisma.conditionReference.findMany({
-        where: { status: "PUBLISHED" },
-        select: { slug: true, updatedAt: true },
-      }),
-      prisma.shopProduct.findMany({
-        where: { status: "PUBLISHED", NOT: { slug: { startsWith: "test-live-" } } },
-        select: { slug: true, updatedAt: true },
-      }),
-      prisma.quiz.findMany({
-        where: { status: "PUBLISHED", isPublic: true, slug: { not: null } },
-        select: { slug: true, updatedAt: true },
-      }),
-      prisma.collection.findUnique({
-        where: { slug: "blog-posts" },
-        select: { id: true },
-      }),
-      prisma.contentSlot.findMany({
-        where: { channel: "BLOG", status: "PUBLISHED" },
-        select: { id: true, metadata: true, updatedAt: true },
-      }),
-    ]);
+    const catalog = await loadDiscoveryCatalog();
+    const posts = catalog.posts.length > 0 ? catalog.posts : null;
 
-    if (blogCollection?.id) {
-      const blogEntries = await prisma.entry.findMany({
-        where: { collectionId: blogCollection.id, status: "PUBLISHED" },
-        select: { slug: true, updatedAt: true },
+    if (!posts) {
+      blogHighlights.forEach((entry) => {
+        addEntry(entries, `/blog/${entry.slug}`, entry.published, 0.72, "monthly");
       });
-
-      blogEntries.forEach((entry) => {
-        addEntry(entries, `/blog/${entry.slug}`, entry.updatedAt, 0.72, "monthly");
+    } else {
+      posts.forEach((post) => {
+        addEntry(entries, `/blog/${post.slug}`, post.modified, 0.72, "monthly");
       });
     }
 
-    blogSlots.forEach((slot) => {
-      const meta = (slot.metadata ?? {}) as Record<string, unknown>;
-      const slug = typeof meta.slug === "string" ? meta.slug : slot.id;
-      addEntry(entries, `/blog/${slug}`, slot.updatedAt, 0.72, "monthly");
+    catalog.courses.forEach((course) => {
+      addEntry(entries, course.path, course.updatedAt, 0.82, "weekly");
     });
-
-    courses.forEach((course) => {
-      addEntry(entries, `/education/${course.slug}`, course.updatedAt, 0.82, "weekly");
+    catalog.videos.forEach((video) => {
+      addEntry(entries, video.path, video.updatedAt, 0.8, "weekly");
     });
-    videos.forEach((video) => {
-      addEntry(entries, `/education/videos/${video.slug}`, video.updatedAt, 0.8, "weekly");
+    catalog.workshops.forEach((workshop) => {
+      addEntry(entries, workshop.path, workshop.updatedAt, 0.78, "monthly");
     });
-    workshops.forEach((workshop) => {
-      addEntry(entries, `/education/workshops/${workshop.slug}`, workshop.updatedAt, 0.78, "monthly");
+    catalog.conditions.forEach((condition) => {
+      addEntry(entries, condition.path, condition.updatedAt, 0.76, "monthly");
     });
-    conditions.forEach((condition) => {
-      addEntry(entries, `/education/conditions/${condition.slug}`, condition.updatedAt, 0.76, "monthly");
-    });
-    products.forEach((product) => {
+    catalog.products.forEach((product) => {
       addEntry(entries, `/shop/${product.slug}`, product.updatedAt, 0.7, "weekly");
     });
-    quizzes.forEach((quiz) => {
-      if (quiz.slug) {
-        addEntry(entries, `/quiz/${quiz.slug}`, quiz.updatedAt, 0.68, "monthly");
-      }
+    catalog.quizzes.forEach((quiz) => {
+      addEntry(entries, quiz.path, quiz.updatedAt, 0.68, "monthly");
     });
   } catch {
-    return Array.from(entries.values());
+    blogHighlights.forEach((entry) => {
+      addEntry(entries, `/blog/${entry.slug}`, entry.published, 0.72, "monthly");
+    });
   }
 
   return Array.from(entries.values());

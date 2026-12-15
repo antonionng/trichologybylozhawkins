@@ -4,6 +4,7 @@ import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { ConsultationCta } from "@/components/sections/ConsultationCta";
 import { ButtonLink } from "@/components/ui/Button";
 import { photography } from "@/lib/visualAssets";
+import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -41,6 +42,13 @@ const philosophyPillars = [
 export default function About() {
   return (
     <main className="min-h-screen">
+      <BreadcrumbJsonLd
+        path="/about"
+        items={[
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about" },
+        ]}
+      />
       {/* ── Hero ─────────────────────────────────────────────────────── */}
       <section className="relative overflow-hidden bg-gradient-to-b from-brand-sand/60 via-brand-linen/20 to-white">
         <div className="absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full bg-brand-salmon/[0.04]" />

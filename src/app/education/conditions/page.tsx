@@ -5,6 +5,7 @@ import { Container } from "@/components/layout/Container";
 import { ConsultationCta } from "@/components/sections/ConsultationCta";
 import { getTopicAccent } from "@/lib/topicAccents";
 import Link from "next/link";
+import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/seo";
 
 async function getPublishedConditions() {
@@ -31,6 +32,14 @@ export default async function ConditionLibraryPage() {
 
   return (
     <main className="min-h-screen">
+      <BreadcrumbJsonLd
+        path="/education/conditions"
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Education", path: "/education" },
+          { name: "Conditions", path: "/education/conditions" },
+        ]}
+      />
       {/* ── Hero ─────────────────────────────────────────────────────── */}
       <section className="relative overflow-hidden bg-gradient-to-b from-brand-sand/60 via-brand-linen/20 to-white">
         <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-brand-salmon/[0.04]" />

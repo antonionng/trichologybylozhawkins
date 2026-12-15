@@ -14,6 +14,7 @@ import { videoLessons, videoDetailFallbacks, VIDEO_HERO_PLACEHOLDER_BY_SLUG, VID
 import { ConsultationCta } from "@/components/sections/ConsultationCta";
 import { getTopicAccent } from "@/lib/topicAccents";
 import { photography } from "@/lib/visualAssets";
+import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/seo";
 import { publicVideoCatalogWhere } from "@/lib/publicCatalog";
 
@@ -174,6 +175,14 @@ export default async function VideoCatalogPage() {
 
   return (
     <main className="min-h-screen">
+      <BreadcrumbJsonLd
+        path="/education/videos"
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Education", path: "/education" },
+          { name: "Video courses", path: "/education/videos" },
+        ]}
+      />
       {/* ── Hero with image ────────────────────────────────────────── */}
       <section className="relative overflow-hidden bg-gradient-to-b from-brand-sand/50 via-brand-linen/20 to-white">
         <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-brand-salmon/[0.04]" />

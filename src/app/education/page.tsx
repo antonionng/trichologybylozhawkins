@@ -10,7 +10,7 @@ import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { PageSection } from "@/components/layout/PageSection";
 import { Container } from "@/components/layout/Container";
 import { Surface } from "@/components/layout/Surface";
-import { JsonLd } from "@/components/seo/JsonLd";
+import { BreadcrumbJsonLd, JsonLd } from "@/components/seo/JsonLd";
 import { videoLessons, videoDetailFallbacks, inPersonIntensives, VIDEO_HERO_PLACEHOLDER_BY_SLUG, VIDEO_HERO_PLACEHOLDER_DEFAULT } from "@/lib/content";
 import { getCourses, getPublicQuizzes, getWorkshops } from "@/app/actions/education";
 import { PurchaseButton } from "@/components/education/PurchaseButton";
@@ -261,6 +261,13 @@ export default async function Education() {
   return (
     <main className="min-h-screen">
       <JsonLd data={buildFaqJsonLd("/education", educationFaqs)} />
+      <BreadcrumbJsonLd
+        path="/education"
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Education", path: "/education" },
+        ]}
+      />
       {/* ── Hero ────────────────────────────────────────────────────────── */}
       <section className="relative overflow-hidden bg-gradient-to-b from-brand-sand/60 via-brand-linen/20 to-white">
         <div className="absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full bg-brand-salmon/[0.04]" />

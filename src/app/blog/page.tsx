@@ -1,135 +1,87 @@
 export const dynamic = "force-dynamic";
 
+import type { Metadata } from "next";
 import Link from "next/link";
-import { prisma } from "@/server/db/client";
+import { notFound, redirect } from "next/navigation";
 import { Container } from "@/components/layout/Container";
 import { ConsultationCta } from "@/components/sections/ConsultationCta";
-import { blogHighlights, BlogHighlight } from "@/lib/content";
+import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
+import { blogHighlights, type BlogHighlight } from "@/lib/content";
+import {
+  blogPageHref,
+  paginateItems,
+  parseBlogPage,
+} from "@/lib/blogCatalog";
 import { getTopicAccent } from "@/lib/topicAccents";
 import { buildPageMetadata } from "@/lib/seo";
+import { listPublishedBlogPosts } from "@/server/content/publishedBlog";
 
-export const metadata = buildPageMetadata({
-  path: "/blog",
-  title: "Knowledge Hub",
-  description:
-    "Evidence-based articles from Lorraine Hawkins on scalp health, hair loss, consultations, and trichology practice.",
-  keywords: [
-    "trichology blog",
-    "scalp health articles",
-    "hair loss advice",
-    "knowledge hub",
-  ],
-});
+export { mergeBlogHighlights } from "@/lib/blogCatalog";
 
-type BlogEntryRecord = {
-  id: string;
-  title: string;
-  summary: string | null;
-  slug: string;
-  publishedAt: Date | null;
-  createdAt: Date;
-  meta: unknown;
+const BLOG_DESCRIPTION =
+  "Evidence-based articles from Lorraine Hawkins on scalp health, hair loss, consultations, and trichology practice.";
+
+type BlogSearchParams = { page?: string | string[] };
+
+type BlogPageProps = {
+  searchParams?: BlogSearchParams | Promise<BlogSearchParams>;
 };
-
-type BlogSlotRecord = {
-  id: string;
-  title: string;
-  brief: string | null;
-  publishedAt: Date | null;
-  createdAt: Date;
-  metadata: unknown;
-};
-
-const mapEntryToBlogHighlight = (entry: BlogEntryRecord): BlogHighlight => {
-  const meta = (entry.meta ?? {}) as Record<string, any>;
-  return {
-    id: entry.id,
-    title: entry.title,
-    excerpt: entry.summary || "",
-    category: meta.category || "Article",
-    slug: entry.slug,
-    published: entry.publishedAt
-      ? entry.publishedAt.toISOString().slice(0, 10)
-      : entry.createdAt.toISOString().slice(0, 10),
-    heroImage: meta.heroImage || undefined,
-  };
-};
-
-const mapContentSlotToBlogHighlight = (slot: BlogSlotRecord): BlogHighlight => {
-  const meta = (slot.metadata ?? {}) as Record<string, any>;
-  return {
-    id: slot.id,
-    title: slot.title,
-    excerpt: slot.brief || meta.excerpt || "",
-    category: meta.category || "Article",
-    slug: meta.slug || slot.id,
-    published: slot.publishedAt
-      ? slot.publishedAt.toISOString().slice(0, 10)
-      : slot.createdAt.toISOString().slice(0, 10),
-    heroImage: meta.heroImage || undefined,
-  };
-};
-
-export function mergeBlogHighlights(
-  entries: BlogEntryRecord[],
-  slots: BlogSlotRecord[],
-): BlogHighlight[] {
-  const merged = new Map<string, BlogHighlight>();
-
-  for (const entry of entries) {
-    const item = mapEntryToBlogHighlight(entry);
-    merged.set(item.slug, item);
-  }
-
-  for (const slot of slots) {
-    const item = mapContentSlotToBlogHighlight(slot);
-    if (!merged.has(item.slug)) {
-      merged.set(item.slug, item);
-    }
-  }
-
-  return Array.from(merged.values()).sort((a, b) => b.published.localeCompare(a.published));
-}
 
 async function getBlogPosts(): Promise<BlogHighlight[]> {
   try {
-    const collection = await prisma.collection.findUnique({
-      where: { slug: "blog-posts" },
-    });
-
-    if (collection) {
-      const entries = await prisma.entry.findMany({
-        where: { collectionId: collection.id, status: "PUBLISHED" },
-        orderBy: { publishedAt: "desc" },
-        take: 20,
-      });
-
-      const slots = await prisma.contentSlot.findMany({
-        where: { channel: "BLOG", status: "PUBLISHED" },
-        orderBy: { publishedAt: "desc" },
-        take: 20,
-      });
-
-      const merged = mergeBlogHighlights(entries as BlogEntryRecord[], slots as BlogSlotRecord[]);
-      if (merged.length > 0) {
-        return merged;
-      }
+    const posts = await listPublishedBlogPosts();
+    if (posts.length > 0) {
+      return posts.map((post) => ({
+        id: post.id,
+        title: post.title,
+        excerpt: post.excerpt,
+        category: post.category,
+        slug: post.slug,
+        published: post.published,
+        heroImage: post.heroImage,
+      }));
     }
-
-    // Fall back to ContentSlot (Content Factory)
-    const slots = await prisma.contentSlot.findMany({
-      where: { channel: "BLOG", status: "PUBLISHED" },
-      orderBy: { publishedAt: "desc" },
-      take: 10,
-    });
-    if (slots.length > 0) {
-      return slots.map((slot) => mapContentSlotToBlogHighlight(slot as BlogSlotRecord));
-    }
-
-    return [];
   } catch {
-    return [];
+    // Use the bundled highlights when the CMS cannot be reached.
   }
+
+  return blogHighlights;
+}
+
+async function loadBlogPage(searchParams: BlogPageProps["searchParams"]) {
+  const resolved = searchParams ? await searchParams : {};
+  const requested = parseBlogPage(resolved.page);
+  const posts = await getBlogPosts();
+  const { totalPages, total } = paginateItems(posts, 1);
+  return { requested, posts, totalPages, total, rawPage: resolved.page };
+}
+
+export async function generateMetadata({ searchParams }: BlogPageProps): Promise<Metadata> {
+  const { requested, totalPages } = await loadBlogPage(searchParams);
+  if (!Number.isFinite(requested) || requested < 1 || requested > totalPages) {
+    return buildPageMetadata({
+      path: "/blog",
+      title: "Knowledge Hub",
+      description: BLOG_DESCRIPTION,
+      noIndex: true,
+    });
+  }
+
+  const path = blogPageHref(requested);
+  return buildPageMetadata({
+    path,
+    title: requested === 1 ? "Knowledge Hub" : `Knowledge Hub, page ${requested}`,
+    description:
+      requested === 1
+        ? BLOG_DESCRIPTION
+        : `Page ${requested} of the Knowledge Hub. ${BLOG_DESCRIPTION}`,
+    keywords: [
+      "trichology blog",
+      "scalp health articles",
+      "hair loss advice",
+      "knowledge hub",
+    ],
+  });
 }
 
 function fmtDate(isoDate: string) {
@@ -141,13 +93,66 @@ function fmtDate(isoDate: string) {
   return `${day?.padStart(2, "0") ?? "01"} ${months[Number(month) - 1] ?? month} ${year}`;
 }
 
-export default async function Blog() {
-  const dbPosts = await getBlogPosts();
-  const allPosts = dbPosts.length > 0 ? dbPosts : blogHighlights;
-  const [featured, ...rest] = allPosts;
+function BlogPagination({ page, totalPages }: { page: number; totalPages: number }) {
+  if (totalPages <= 1) return null;
+  const pages = Array.from({ length: totalPages }, (_, index) => index + 1);
+  const linkClass =
+    "inline-flex items-center justify-center rounded-full border border-brand-graphite/15 px-4 py-2 text-sm font-semibold text-brand-graphite hover:border-brand-graphite/40";
+
+  return (
+    <nav aria-label="Knowledge Hub pages" className="flex flex-wrap items-center justify-center gap-2">
+      {page > 1 ? (
+        <Link href={blogPageHref(page - 1)} rel="prev" className={linkClass}>
+          Previous
+        </Link>
+      ) : null}
+      {pages.map((number) => (
+        <Link
+          key={number}
+          href={blogPageHref(number)}
+          aria-current={number === page ? "page" : undefined}
+          className={
+            number === page
+              ? "inline-flex h-10 w-10 items-center justify-center rounded-full bg-brand-graphite text-sm font-semibold text-white"
+              : "inline-flex h-10 w-10 items-center justify-center rounded-full border border-brand-graphite/15 text-sm font-semibold text-brand-graphite hover:border-brand-graphite/40"
+          }
+        >
+          {number}
+        </Link>
+      ))}
+      {page < totalPages ? (
+        <Link href={blogPageHref(page + 1)} rel="next" className={linkClass}>
+          Next
+        </Link>
+      ) : null}
+    </nav>
+  );
+}
+
+export default async function Blog({ searchParams }: BlogPageProps) {
+  const { requested, posts, totalPages, total, rawPage } = await loadBlogPage(searchParams);
+  if (!Number.isFinite(requested) || requested < 1 || requested > totalPages) {
+    notFound();
+  }
+  if (rawPage != null && rawPage !== "" && requested === 1) {
+    redirect("/blog");
+  }
+
+  const pagePosts = paginateItems(posts, requested).items;
+  const [featured, ...rest] = pagePosts;
 
   return (
     <main className="min-h-screen">
+      <BreadcrumbJsonLd
+        path={blogPageHref(requested)}
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Knowledge Hub", path: "/blog" },
+          ...(requested > 1
+            ? [{ name: `Page ${requested}`, path: blogPageHref(requested) }]
+            : []),
+        ]}
+      />
       {/* Hero */}
       <section className="relative overflow-hidden bg-gradient-to-b from-brand-sand/60 via-brand-linen/20 to-white">
         <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-brand-salmon/[0.04]" />
@@ -185,18 +190,22 @@ export default async function Blog() {
                             alt={featured.title}
                             className="h-full w-full object-cover"
                           />
-                          <div className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.15em] text-brand-graphite shadow-sm">
-                            Featured
-                          </div>
+                          {requested === 1 ? (
+                            <div className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.15em] text-brand-graphite shadow-sm">
+                              Featured
+                            </div>
+                          ) : null}
                         </div>
                       ) : (
                         <div
                           className={`h-32 bg-gradient-to-br ${accent.gradient} relative`}
                         >
                           <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-white/15" />
-                          <div className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.15em] text-brand-graphite shadow-sm">
-                            Featured
-                          </div>
+                          {requested === 1 ? (
+                            <div className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.15em] text-brand-graphite shadow-sm">
+                              Featured
+                            </div>
+                          ) : null}
                         </div>
                       )}
                       <div className="flex flex-1 flex-col gap-2 p-5">
@@ -340,6 +349,15 @@ export default async function Blog() {
           </Container>
         </section>
       )}
+
+      <section className="bg-white pb-12">
+        <Container className="space-y-4">
+          <p className="text-center text-sm text-brand-graphite/55">
+            Page {requested} of {totalPages}. {total} articles, newest first.
+          </p>
+          <BlogPagination page={requested} totalPages={totalPages} />
+        </Container>
+      </section>
 
       <ConsultationCta />
     </main>

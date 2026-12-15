@@ -6,6 +6,7 @@ import { Container } from "@/components/layout/Container";
 import { services } from "@/lib/content";
 import { photography } from "@/lib/visualAssets";
 import { formatClinicAddress, siteContact } from "@/lib/siteContact";
+import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -44,6 +45,13 @@ const conciergeAssurances = [
 export default function Services() {
   return (
     <main className="min-h-screen">
+      <BreadcrumbJsonLd
+        path="/services"
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+        ]}
+      />
       {/* ── Hero ─────────────────────────────────────────────────────── */}
       <section className="relative overflow-hidden bg-gradient-to-b from-brand-sand/60 via-brand-linen/20 to-white">
         <div className="absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full bg-brand-salmon/[0.04]" />

@@ -3,6 +3,7 @@ import { ProductGrid } from "@/components/shop/ProductGrid";
 import { ShopHero } from "@/components/shop/ShopHero";
 import { listCategories, listPublishedProducts } from "@/server/modules/shop/service";
 import { createSignedDownloadUrl, getPublicUrl } from "@/server/storage/supabase";
+import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -64,6 +65,13 @@ export default async function ShopPage({
 
   return (
     <main className="mx-auto max-w-[1180px] space-y-8 px-6 py-10 sm:px-10 lg:px-12">
+      <BreadcrumbJsonLd
+        path="/shop"
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Shop", path: "/shop" },
+        ]}
+      />
       <ShopHero />
       <CategoryFilter
         categories={categories.map((category) => ({

@@ -184,12 +184,18 @@ export function buildOrganizationJsonLd() {
 
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": ["EducationalOrganization", "Organization"],
     "@id": `${siteUrl}#organization`,
     name: SITE_NAME,
+    alternateName: "The Trichology Academy",
     url: siteUrl,
+    description: DEFAULT_DESCRIPTION,
     email: siteContact.email,
     telephone: siteContact.phoneE164,
+    logo: {
+      "@type": "ImageObject",
+      url: toAbsoluteUrl(DEFAULT_OG_IMAGE_PATH),
+    },
     address: buildPostalAddressJsonLd(),
     sameAs: [siteContact.instagramUrl.split("?")[0]],
   };
@@ -229,11 +235,20 @@ export function buildPersonJsonLd() {
     "@type": "Person",
     "@id": `${siteUrl}#person`,
     name: BRAND_NAME,
-    url: siteUrl,
+    url: buildCanonicalUrl("/about"),
+    jobTitle: "Trichologist",
+    description: "Trichologist and educator at The Trichology Academy in Knutsford.",
+    telephone: siteContact.phoneE164,
+    email: siteContact.email,
+    workLocation: {
+      "@type": "Place",
+      name: siteContact.clinicName,
+      address: buildPostalAddressJsonLd(),
+    },
     worksFor: {
       "@id": `${siteUrl}#organization`,
     },
-    jobTitle: "Clinical trichologist and educator",
+    sameAs: [siteContact.instagramUrl.split("?")[0]],
   };
 }
 
@@ -268,22 +283,39 @@ export function buildArticleJsonLd({
   datePublished?: string;
   dateModified?: string;
 }) {
+  const siteUrl = getSiteUrl();
+  const published = datePublished;
+  const modified = dateModified || datePublished;
+
   return {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
     "@id": `${buildCanonicalUrl(path)}#article`,
     headline,
     description,
     image: image ? [toAbsoluteUrl(image)] : undefined,
-    datePublished,
-    dateModified,
+    datePublished: published,
+    dateModified: modified,
+    inLanguage: "en-GB",
     author: {
-      "@id": `${getSiteUrl()}#person`,
+      "@type": "Person",
+      "@id": `${siteUrl}#person`,
+      name: BRAND_NAME,
+      url: buildCanonicalUrl("/about"),
     },
     publisher: {
-      "@id": `${getSiteUrl()}#organization`,
+      "@type": "Organization",
+      "@id": `${siteUrl}#organization`,
+      name: SITE_NAME,
+      logo: {
+        "@type": "ImageObject",
+        url: toAbsoluteUrl(DEFAULT_OG_IMAGE_PATH),
+      },
     },
-    mainEntityOfPage: buildCanonicalUrl(path),
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": buildCanonicalUrl(path),
+    },
   };
 }
 
@@ -330,14 +362,26 @@ export function buildCourseJsonLd({
   name,
   description,
   image,
-  providerName = BRAND_NAME,
+  providerName = SITE_NAME,
+  price,
+  priceCurrency = "GBP",
+  unitText,
+  courseMode,
 }: {
   path: string;
   name: string;
   description: string;
   image?: string | null;
   providerName?: string;
+  price?: number | null;
+  priceCurrency?: string;
+  unitText?: string;
+  courseMode?: "Online" | "Onsite" | "Blended";
 }) {
+  const siteUrl = getSiteUrl();
+  const offerPrice =
+    typeof price === "number" && Number.isFinite(price) ? Math.round(price * 100) / 100 : undefined;
+
   return {
     "@context": "https://schema.org",
     "@type": "Course",
@@ -345,11 +389,41 @@ export function buildCourseJsonLd({
     name,
     description,
     image: image ? [toAbsoluteUrl(image)] : undefined,
+    inLanguage: "en-GB",
     provider: {
-      "@type": "Organization",
+      "@type": "EducationalOrganization",
+      "@id": `${siteUrl}#organization`,
       name: providerName,
-      url: getSiteUrl(),
+      url: siteUrl,
     },
+    instructor: {
+      "@type": "Person",
+      "@id": `${siteUrl}#person`,
+      name: BRAND_NAME,
+    },
+    offers:
+      offerPrice == null
+        ? undefined
+        : {
+            "@type": "Offer",
+            url: buildCanonicalUrl(path),
+            price: offerPrice,
+            priceCurrency,
+            availability: "https://schema.org/InStock",
+            category: offerPrice > 0 ? "Paid" : "Free",
+            unitText,
+          },
+    hasCourseInstance: courseMode
+      ? {
+          "@type": "CourseInstance",
+          courseMode,
+          instructor: {
+            "@type": "Person",
+            "@id": `${siteUrl}#person`,
+            name: BRAND_NAME,
+          },
+        }
+      : undefined,
   };
 }
 
