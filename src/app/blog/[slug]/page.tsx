@@ -240,20 +240,21 @@ export default async function BlogPost({ params }: BlogPostProps) {
       />
       <main>
         {/* Hero */}
-        <PageSection tone="sand" texture="linen" className="relative">
-          <Container className="max-w-4xl">
+        <PageSection tone="transparent" className="border-b border-brand-graphite/15">
+          <Container className="max-w-3xl">
             <div className="space-y-8">
-              <div className="space-y-4">
+              <div className="space-y-5">
                 <ButtonLink href="/blog" variant="ghost" size="sm">
-                  &larr; Back to articles
+                  Back to articles
                 </ButtonLink>
-                <span className="inline-flex rounded-full bg-brand-salmon/60 px-4 py-1.5 text-xs uppercase tracking-[0.32em] text-brand-ivory">
+                <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-brand-graphite/50">
                   {post.category}
-                </span>
-                <h1 className="font-display text-4xl leading-tight text-brand-graphite lg:text-5xl">
+                </p>
+                <h1 className="font-serif text-4xl leading-[1.02] text-brand-graphite sm:text-6xl">
                   {post.title}
+                  <span className="salmon-stop">.</span>
                 </h1>
-                <div className="flex flex-wrap gap-4 text-sm text-brand-graphite/60">
+                <div className="flex flex-wrap gap-4 font-mono text-[11px] uppercase tracking-[0.16em] text-brand-graphite/55">
                   <span>{formatPublishedDate(post.published)}</span>
                   <span>&bull;</span>
                   <span>{post.readTime}</span>

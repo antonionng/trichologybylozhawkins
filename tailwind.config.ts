@@ -11,11 +11,12 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          sand: "#FDF8F0",
-          ivory: "#FFF9F2",
-          salmon: "#ED908D",
+          sand: "#F4F3EF",
+          ivory: "#F4F3EF",
+          salmon: "#C45C54",
+          navy: "#1C3550",
           sage: "#C1D780",
-          graphite: "#000000",
+          graphite: "#1A1916",
           clay: "#D7ADCC",
           mist: "#80CCDD",
           night: "#1a1a19",
@@ -37,9 +38,10 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-inter)", ...fontFamily.sans],
-        display: ["var(--font-dm-sans)", ...fontFamily.sans],
-        serif: ["var(--font-gentium)", ...fontFamily.serif],
+        sans: ["var(--font-dm-sans)", ...fontFamily.sans],
+        display: ["var(--font-instrument)", ...fontFamily.serif],
+        serif: ["var(--font-instrument)", ...fontFamily.serif],
+        mono: ["var(--font-dm-mono)", ...fontFamily.mono],
       },
       spacing: {
         section: "7.5rem",

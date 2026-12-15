@@ -154,17 +154,18 @@ export default async function Blog({ searchParams }: BlogPageProps) {
         ]}
       />
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-brand-sand/60 via-brand-linen/20 to-white">
+      <section className="border-b border-brand-graphite/15">
         <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-brand-salmon/[0.04]" />
 
         <Container className="relative pb-10 pt-14 sm:pb-12 sm:pt-20">
           <div className="grid gap-8 lg:grid-cols-[minmax(0,0.45fr)_minmax(0,0.55fr)] lg:items-start">
             <div className="space-y-4">
-              <span className="inline-block rounded-full bg-brand-salmon/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.4em] text-brand-salmon">
+              <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-brand-graphite/50">
                 Knowledge Hub
-              </span>
-              <h1 className="font-display text-3xl leading-[1.15] text-brand-graphite sm:text-[2.5rem]">
-                Practical insights from real experience
+              </p>
+              <h1 className="font-serif text-5xl leading-[0.95] text-brand-graphite sm:text-6xl">
+                Notes from the <em className="italic text-brand-navy">chair</em>
+                <span className="salmon-stop">.</span>
               </h1>
               <p className="text-sm leading-relaxed text-brand-graphite/60">
                 Evidence-based articles on hair loss, scalp health, and

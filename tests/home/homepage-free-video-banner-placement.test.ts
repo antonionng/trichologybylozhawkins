@@ -15,10 +15,8 @@ describe("homepage featured lead banner placement", () => {
     expect(appPage).toContain("getCurrentFeaturedLeadItem");
     expect(appPage).toContain("FEATURED_PUBLIC_QUIZ_SLUG");
     expect(appPage).toContain("ensureFeaturedPublicQuizExists");
-    expect(appPage).toContain("HomepageFreeVideoBanner");
-    expect(appPage).toContain("<HomeHero />");
-    expect(appPage).toContain("<HomepageClinicDoor />");
-    expect(appPage).toContain("<HomepageFreeVideoBanner");
+    expect(appPage).toContain("<HomeView");
+    expect(appPage).toContain('featuredLead?.kind === "QUIZ"');
   });
 
   it("supports featured free video leads instead of always falling back to the quiz flow", () => {

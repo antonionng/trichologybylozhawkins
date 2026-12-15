@@ -206,7 +206,7 @@ export default async function CourseDetailPage({ params }: { params: { slug: str
         />
       ) : null}
       <main>
-      <PageSection tone="sand" texture="linen" collage={{ parallax: true }}>
+      <PageSection tone="transparent" className="border-b border-brand-graphite/10">
         <Container className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.6fr)] lg:items-start">
           <div className="space-y-12">
             {/* Hero Section */}

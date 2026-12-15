@@ -42,14 +42,14 @@ export default async function CheckoutPage({ params }: { params: { slug: string 
 
   return (
     <main>
-      <PageSection tone="sand" texture="linen">
+      <PageSection tone="transparent">
         <Container className="mx-auto max-w-xl py-8">
-          <Surface variant="card" padding="lg" className="space-y-6">
-            <div className="space-y-3 border-b border-black/5 pb-5">
-              <p className="text-[10px] uppercase tracking-[0.3em] text-black/40 font-bold">
+          <Surface variant="card" padding="lg" className="space-y-6 border border-brand-graphite/15 bg-brand-ivory shadow-none">
+            <div className="space-y-3 border-b border-brand-graphite/15 pb-5">
+              <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-brand-graphite/50">
                 Checkout
               </p>
-              <h1 className="text-xl font-semibold text-black">{course.title}</h1>
+              <h1 className="font-serif text-4xl leading-none text-brand-graphite">{course.title}</h1>
               {priceLabel && (
                 <div className="flex items-center gap-3">
                   <span className="text-2xl font-bold text-black">{priceLabel}</span>

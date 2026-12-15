@@ -1,16 +1,9 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { prisma } from "@/server/db/client";
-import { HomeHero } from "@/components/sections/HomeHero";
-import { EducationShowcase, VideoRow, CourseRow } from "@/components/sections/EducationShowcase";
-import { ServicesShowcase } from "@/components/sections/ServicesShowcase";
-import { ProductsShowcase } from "@/components/sections/ProductsShowcase";
-import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
-import { BlogHighlightsSection } from "@/components/sections/BlogHighlightsSection";
-import { FaqSection } from "@/components/sections/FaqSection";
-import { ConsultationCta } from "@/components/sections/ConsultationCta";
-import { HomepageFreeVideoBanner } from "@/components/sections/HomepageFreeVideoBanner";
-import { HomepageClinicDoor } from "@/components/sections/HomepageClinicDoor";
+import type { VideoRow, CourseRow } from "@/components/sections/EducationShowcase";
+import { HomeView } from "@/components/editorial/HomeView";
+import { listPublishedBlogPosts } from "@/server/content/publishedBlog";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { isClinicMarketingHost } from "@/lib/siteHost";
 import { ClinicPageView } from "@/components/clinic/ClinicPageView";
@@ -192,24 +185,29 @@ export default async function Home() {
     return <ClinicPageView />;
   }
 
-  const [{ videos, courses, products }, featuredLead] = await Promise.all([
+  const [{ courses }, featuredLead, posts] = await Promise.all([
     getShowcaseData(),
     getHomepageFeaturedLead(),
+    listPublishedBlogPosts().catch(() => []),
   ]);
 
   return (
     <main>
       <JsonLd data={buildFaqJsonLd("/", faqItems)} />
-      <HomeHero />
-      <HomepageClinicDoor />
-      {featuredLead ? <HomepageFreeVideoBanner lead={featuredLead} /> : null}
-      <EducationShowcase videos={videos} courses={courses} />
-      <ProductsShowcase products={products as any} />
-      <ServicesShowcase />
-      <ConsultationCta />
-      <TestimonialsSection />
-      <BlogHighlightsSection />
-      <FaqSection />
+      <HomeView
+        courses={courses}
+        posts={posts}
+        quiz={
+          featuredLead?.kind === "QUIZ"
+            ? {
+                kind: "QUIZ",
+                slug: featuredLead.slug,
+                title: featuredLead.title,
+                description: featuredLead.description,
+              }
+            : null
+        }
+      />
     </main>
   );
 }

@@ -27,7 +27,7 @@ const navItems: NavItem[] = [
     href: "/education",
     label: "Education",
     children: [
-      { href: "/education/videos", label: "Video Courses" },
+      { href: "/education/videos", label: "Clinical modules" },
       { href: "/education#courses", label: "Training Courses" },
       { href: "/education#workshops", label: "In-Person Workshops" },
       { href: FEATURED_PUBLIC_QUIZ_HREF, label: FEATURED_PUBLIC_QUIZ_NAV_LABEL },
@@ -44,7 +44,7 @@ const mobileLinks = [
   { href: "/", label: "Home" },
   { href: "/shop", label: "Shop" },
   { href: "/education", label: "Education" },
-  { href: "/education/videos", label: "Video Courses" },
+  { href: "/education/videos", label: "Clinical modules" },
   { href: "/education#courses", label: "Training Courses" },
   { href: "/education#workshops", label: "In-Person Workshops" },
   { href: FEATURED_PUBLIC_QUIZ_HREF, label: FEATURED_PUBLIC_QUIZ_NAV_LABEL },
@@ -64,18 +64,17 @@ export function SiteHeader({ session }: { session: Session | null }) {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-brand-graphite/10 bg-brand-ivory backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-brand-graphite/15 bg-brand-ivory/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-[1180px] items-center justify-between px-6 py-4 sm:px-10 lg:px-12">
-        {/* Logo */}
-        <Link
-          href="/"
-          className="font-display text-sm uppercase tracking-[0.5em] text-brand-graphite hover:text-brand-graphite/80 transition-colors"
-        >
-          Lorraine Hawkins
+        <Link href="/" className="group text-brand-graphite">
+          <span className="block font-serif text-lg leading-none">The Trichology Academy</span>
+          <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.22em] text-brand-graphite/50">
+            Lorraine Hawkins<span className="salmon-stop">.</span>
+          </span>
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden items-center gap-1 text-sm text-brand-graphite/75 lg:flex">
+        <nav className="hidden items-center gap-1 font-mono text-[11px] uppercase tracking-[0.16em] text-brand-graphite/70 lg:flex">
           {navItems.map((item) =>
             item.children ? (
               <DropdownNavItem key={item.label} item={item} pathname={pathname} />
@@ -126,8 +125,8 @@ export function SiteHeader({ session }: { session: Session | null }) {
               >
                 Login
               </Link>
-              <ButtonLink href="/education" size="sm" variant="secondary" textured>
-                Browse Training
+              <ButtonLink href="/education/salon-trichology-essentials" size="sm" variant="primary">
+                Essentials
               </ButtonLink>
             </>
           )}

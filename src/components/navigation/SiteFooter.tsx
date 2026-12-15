@@ -8,7 +8,7 @@ import { formatClinicAddress, siteContact, siteContactLinks } from "@/lib/siteCo
 
 const footerLinks = {
   education: [
-    { label: "Video Courses", href: "/education/videos" },
+    { label: "Clinical modules", href: "/education/videos" },
     { label: "Training Courses", href: "/education" },
     { label: "In-Person Workshops", href: "/education#workshops" },
     { label: "Knowledge Hub", href: "/blog" },
@@ -33,16 +33,17 @@ export function SiteFooter() {
     return null;
   }
   return (
-    <footer className="border-t border-brand-graphite/10 bg-brand-ivory">
+    <footer className="border-t border-brand-graphite/15 bg-brand-ivory">
       <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
-        {/* Brand column */}
         <div className="space-y-4 lg:col-span-1">
-          <p className="font-display text-lg text-brand-graphite">Lorraine Hawkins</p>
-          <p className="text-xs uppercase tracking-[0.2em] text-brand-graphite/50">
-            Trichologist · Educator · Practitioner
+          <p className="font-serif text-2xl text-brand-graphite">
+            The Trichology Academy<span className="salmon-stop">.</span>
+          </p>
+          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-brand-graphite/50">
+            Lorraine Hawkins, trichologist
           </p>
           <p className="text-sm leading-relaxed text-brand-graphite/65">
-            Clinical trichology education for hair professionals. Consultations in Knutsford.
+            Chair-side trichology training for UK stylists and salon owners. Consultations in Knutsford.
           </p>
           <p className="text-sm text-brand-graphite/60">{formatClinicAddress()}</p>
           <div className="flex flex-wrap gap-3">

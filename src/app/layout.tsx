@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans, Inter, Gentium_Plus } from "next/font/google";
+import { DM_Mono, DM_Sans, Instrument_Serif, Inter } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/navigation/SiteHeader";
 import { SiteFooter } from "@/components/navigation/SiteFooter";
@@ -28,7 +28,14 @@ const ChatWidget = dynamic(
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const dmSans = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-dm-sans", display: "swap" });
-const gentium = Gentium_Plus({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-gentium", display: "swap" });
+const dmMono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-dm-mono", display: "swap" });
+const instrument = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: getSiteUrlObject(),
@@ -98,7 +105,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const session = await getCurrentSession();
 
   return (
-    <html lang="en-GB" className={`${inter.variable} ${dmSans.variable} ${gentium.variable}`}>
+    <html lang="en-GB" className={`${inter.variable} ${dmSans.variable} ${dmMono.variable} ${instrument.variable}`}>
       <body>
         <JsonLd data={buildWebsiteJsonLd()} />
         <JsonLd data={buildOrganizationJsonLd()} />
