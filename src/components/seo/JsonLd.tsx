@@ -1,4 +1,4 @@
-import { cleanJsonLd } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, cleanJsonLd, type BreadcrumbEntry } from "@/lib/seo";
 
 export function JsonLd({ data }: { data: Record<string, unknown> }) {
   return (
@@ -9,4 +9,14 @@ export function JsonLd({ data }: { data: Record<string, unknown> }) {
       }}
     />
   );
+}
+
+export function BreadcrumbJsonLd({
+  path,
+  items,
+}: {
+  path: string;
+  items: BreadcrumbEntry[];
+}) {
+  return <JsonLd data={buildBreadcrumbJsonLd(path, items)} />;
 }

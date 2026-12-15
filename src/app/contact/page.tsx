@@ -1,4 +1,4 @@
-import { JsonLd } from "@/components/seo/JsonLd";
+import { BreadcrumbJsonLd, JsonLd } from "@/components/seo/JsonLd";
 import ContactPageClient from "./ContactPageClient";
 import { buildFaqJsonLd, buildPageMetadata } from "@/lib/seo";
 
@@ -37,6 +37,13 @@ export default function ContactPage() {
   return (
     <>
       <JsonLd data={buildFaqJsonLd("/contact", contactFaqs)} />
+      <BreadcrumbJsonLd
+        path="/contact"
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Contact", path: "/contact" },
+        ]}
+      />
       <ContactPageClient />
     </>
   );

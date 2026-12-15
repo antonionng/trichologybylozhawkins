@@ -1,7 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
+  buildArticleJsonLd,
   buildCanonicalUrl,
   buildClinicJsonLd,
+  buildCourseJsonLd,
   buildFaqJsonLd,
   buildOrganizationJsonLd,
   buildPageMetadata,
@@ -110,6 +112,7 @@ describe("seo helpers", () => {
 
   it("includes the Knutsford clinic address in organization and clinic json-ld", () => {
     expect(buildOrganizationJsonLd()).toMatchObject({
+      "@type": ["EducationalOrganization", "Organization"],
       url: "https://trichologyacademy.co.uk",
       address: {
         "@type": "PostalAddress",
@@ -125,6 +128,48 @@ describe("seo helpers", () => {
         streetAddress: "27 Regent Street",
         addressLocality: "Knutsford",
         postalCode: "WA16 6GR",
+      },
+    });
+  });
+
+  it("marks blog posts as BlogPosting with author and dates", () => {
+    expect(
+      buildArticleJsonLd({
+        path: "/blog/itchy-scalp-in-winter-stylist-guide",
+        headline: "Itchy scalp in winter",
+        description: "A chair guide for stylists.",
+        datePublished: "2026-12-15",
+        dateModified: "2026-12-15T09:00:00.000Z",
+      }),
+    ).toMatchObject({
+      "@type": "BlogPosting",
+      datePublished: "2026-12-15",
+      dateModified: "2026-12-15T09:00:00.000Z",
+      author: { "@type": "Person", name: "Lorraine Hawkins" },
+      mainEntityOfPage: {
+        "@id": "https://trichologyacademy.co.uk/blog/itchy-scalp-in-winter-stylist-guide",
+      },
+    });
+  });
+
+  it("adds a GBP offer to course structured data", () => {
+    expect(
+      buildCourseJsonLd({
+        path: "/education/salon-trichology-essentials",
+        name: "Salon Trichology Essentials",
+        description: "Essential hair and scalp knowledge for stylists.",
+        price: 99,
+        priceCurrency: "GBP",
+        courseMode: "Online",
+      }),
+    ).toMatchObject({
+      "@type": "Course",
+      provider: { "@type": "EducationalOrganization", name: "Trichology Academy" },
+      offers: {
+        "@type": "Offer",
+        price: 99,
+        priceCurrency: "GBP",
+        category: "Paid",
       },
     });
   });

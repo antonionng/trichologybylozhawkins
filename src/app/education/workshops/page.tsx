@@ -7,6 +7,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { inPersonIntensives, type IntensiveProgramme } from "@/lib/content";
 import { prisma } from "@/server/db/client";
 import { createSignedDownloadUrl } from "@/server/storage/supabase";
+import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -82,6 +83,14 @@ export default async function WorkshopsListingPage() {
 
   return (
     <main>
+      <BreadcrumbJsonLd
+        path="/education/workshops"
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Education", path: "/education" },
+          { name: "Workshops", path: "/education/workshops" },
+        ]}
+      />
       <PageSection tone="sand" texture="linen" collage={{ parallax: true }}>
         <Container className="text-center space-y-4">
           <SectionHeading

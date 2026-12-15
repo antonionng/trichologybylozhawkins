@@ -27,14 +27,38 @@ describe("crawl metadata files", () => {
 
   it("disallows private and transactional routes in robots", () => {
     const config = robots();
-    const rules = Array.isArray(config.rules) ? config.rules[0] : config.rules;
+    const rules = Array.isArray(config.rules) ? config.rules : [config.rules];
+    const wildcard = rules.find((rule) => rule.userAgent === "*");
 
-    expect(rules).toBeTruthy();
-    expect(rules?.disallow).toContain("/dashboard/");
-    expect(rules?.disallow).toContain("/academy/");
-    expect(rules?.disallow).toContain("/shop/cart");
+    expect(wildcard).toBeTruthy();
+    expect(wildcard?.disallow).toContain("/dashboard/");
+    expect(wildcard?.disallow).toContain("/academy/");
+    expect(wildcard?.disallow).toContain("/shop/cart");
     expect(config.sitemap).toBe("https://trichologyacademy.co.uk/sitemap.xml");
     expect(config.host).toBe("https://trichologyacademy.co.uk");
+  });
+
+  it("allows major AI crawlers and points them at the sitemap", () => {
+    const config = robots();
+    const rules = Array.isArray(config.rules) ? config.rules : [config.rules];
+    const agents = [
+      "GPTBot",
+      "OAI-SearchBot",
+      "ChatGPT-User",
+      "PerplexityBot",
+      "ClaudeBot",
+      "Claude-SearchBot",
+      "Google-Extended",
+      "Applebot-Extended",
+      "Bingbot",
+    ];
+
+    for (const agent of agents) {
+      const rule = rules.find((item) => item.userAgent === agent);
+      expect(rule?.allow).toBe("/");
+      expect(rule?.disallow).toContain("/dashboard/");
+    }
+    expect(config.sitemap).toBe("https://trichologyacademy.co.uk/sitemap.xml");
   });
 
   it("publishes a manifest with branded icons", () => {

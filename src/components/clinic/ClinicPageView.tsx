@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { JsonLd } from "@/components/seo/JsonLd";
+import { BreadcrumbJsonLd, JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/layout/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { photography } from "@/lib/visualAssets";
@@ -44,6 +44,13 @@ export function ClinicPageView() {
   return (
     <main className="min-h-screen">
       <JsonLd data={buildClinicJsonLd()} />
+      <BreadcrumbJsonLd
+        path="/clinic"
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Clinic", path: "/clinic" },
+        ]}
+      />
 
       <section className="relative overflow-hidden bg-gradient-to-b from-brand-sand/60 via-brand-linen/20 to-white">
         <div className="absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full bg-brand-salmon/[0.04]" />

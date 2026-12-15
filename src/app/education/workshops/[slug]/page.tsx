@@ -12,6 +12,7 @@ import { photography } from "@/lib/visualAssets";
 import { inPersonIntensives } from "@/lib/content";
 import { prisma } from "@/server/db/client";
 import { createSignedDownloadUrl } from "@/server/storage/supabase";
+import { parseDisplayedPrice } from "@/lib/prices";
 import {
   buildBreadcrumbJsonLd,
   buildCourseJsonLd,
@@ -189,6 +190,7 @@ export default async function WorkshopDetailPage({
 
   const ctaHref = workshop.ctaHref || `/contact?intensive=${workshop.slug}`;
   const ctaLabel = workshop.ctaLabel || "Reserve your place";
+  const workshopPrice = parseDisplayedPrice(workshop.investment);
 
   return (
     <>
@@ -198,6 +200,10 @@ export default async function WorkshopDetailPage({
           name: workshop.title,
           description: workshop.headline || workshop.summary || workshop.longDescription || "Workshop details",
           image: workshop.heroUrl,
+          price: workshopPrice?.price,
+          priceCurrency: workshopPrice?.currency || "GBP",
+          unitText: workshopPrice?.unitText,
+          courseMode: "Onsite",
         })}
       />
       <JsonLd

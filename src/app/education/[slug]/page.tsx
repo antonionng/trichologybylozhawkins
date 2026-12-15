@@ -182,6 +182,9 @@ export default async function CourseDetailPage({ params }: { params: { slug: str
           name: course.title,
           description: course.subtitle ?? course.description ?? "Course details",
           image: heroUrl,
+          price: primaryPrice ? Number(primaryPrice.amount) : undefined,
+          priceCurrency: primaryPrice?.currency || "GBP",
+          courseMode: "Online",
         })}
       />
       <JsonLd

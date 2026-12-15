@@ -5,10 +5,14 @@ const REQUIRED_SERVER_ENV = [
   "OPENAI_API_KEY",
 ];
 
-if (
-  process.env.NODE_ENV === "production" &&
-  process.env.SKIP_ENV_VALIDATION !== "true"
-) {
+// Vercel preview builds set NODE_ENV=production but do not receive
+// production-only secrets. Require those secrets for real production builds.
+const requireProductionSecrets =
+  process.env.SKIP_ENV_VALIDATION !== "true" &&
+  (process.env.VERCEL_ENV === "production" ||
+    (process.env.NODE_ENV === "production" && !process.env.VERCEL_ENV));
+
+if (requireProductionSecrets) {
   const missing = REQUIRED_SERVER_ENV.filter((key) => !process.env[key]);
   if (missing.length > 0) {
     throw new Error(
@@ -25,6 +29,22 @@ const CLINIC_MARKETING_HOSTS = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async headers() {
+    return [
+      {
+        source: "/sitemap.xml",
+        headers: [{ key: "Cache-Control", value: "public, max-age=0, must-revalidate" }],
+      },
+      {
+        source: "/llms.txt",
+        headers: [{ key: "Cache-Control", value: "public, max-age=0, must-revalidate" }],
+      },
+      {
+        source: "/llms-full.txt",
+        headers: [{ key: "Cache-Control", value: "public, max-age=0, must-revalidate" }],
+      },
+    ];
+  },
   async redirects() {
     return [
       {
