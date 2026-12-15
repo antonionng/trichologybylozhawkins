@@ -300,7 +300,7 @@ export default async function Education() {
                 priority
               />
             </div>
-            <figcaption className="mt-3 font-mono text-[10px] uppercase tracking-[0.22em] text-brand-graphite/50">
+            <figcaption className="mt-3 font-mono text-[10px] uppercase tracking-[0.22em] text-[#4A433C]">
               Lorraine Hawkins, trichologist.
             </figcaption>
           </figure>
@@ -313,11 +313,11 @@ export default async function Education() {
       <section className="border-b border-brand-graphite/15 py-10 sm:py-14">
         <Container>
           <div className="grid max-w-3xl gap-4 border-t border-brand-graphite/20 pt-6">
-            <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-brand-graphite/50">From Lorraine</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#4A433C]">From Lorraine</p>
             <blockquote className="font-serif text-2xl leading-snug text-brand-graphite sm:text-3xl">
               Everything I teach comes from the chair: what I see, how I explain it, and when I suggest a GP or another clinician.
             </blockquote>
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-brand-graphite/50">Lorraine Hawkins, trichologist</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#4A433C]">Lorraine Hawkins, trichologist</p>
           </div>
         </Container>
       </section>
@@ -326,7 +326,7 @@ export default async function Education() {
       <section className="py-10 sm:py-14" id="video-courses">
         <Container>
           <div className="mb-8 max-w-xl space-y-2">
-            <span className="font-mono text-[11px] uppercase tracking-[0.28em] text-brand-graphite/50">
+            <span className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#4A433C]">
               Clinical modules
             </span>
             <h2 className="font-serif text-3xl text-brand-graphite sm:text-4xl">
@@ -395,7 +395,7 @@ export default async function Education() {
                       {video.highlights.length > 0 && (
                         <ul className="mt-auto space-y-1">
                           {video.highlights.map((h, i) => (
-                            <li key={i} className="flex items-start gap-1.5 text-[11px] text-brand-graphite/50">
+                            <li key={i} className="flex items-start gap-1.5 text-[11px] text-[#4A433C]">
                               <span className="mt-0.5 flex h-3 w-3 shrink-0 items-center justify-center rounded-full bg-brand-sage/12 text-[7px] font-bold text-brand-sage">&#10003;</span>
                               <span className="line-clamp-1">{h}</span>
                             </li>
@@ -475,7 +475,7 @@ export default async function Education() {
       <section className="py-10 sm:py-14" id="courses">
         <Container>
           <div className="mb-8 max-w-xl space-y-2">
-            <span className="font-mono text-[11px] uppercase tracking-[0.28em] text-brand-graphite/50">
+            <span className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#4A433C]">
               Courses
             </span>
             <h2 className="font-serif text-3xl text-brand-graphite sm:text-4xl">
@@ -562,7 +562,7 @@ export default async function Education() {
                           </p>
                         )}
                         {requiresLabel && (
-                          <p className="text-xs text-brand-graphite/50 line-clamp-1">
+                          <p className="text-xs text-[#4A433C] line-clamp-1">
                             <span className="font-semibold text-brand-graphite/60">Requires:</span> {requiresLabel}
                           </p>
                         )}

@@ -247,14 +247,14 @@ export default async function BlogPost({ params }: BlogPostProps) {
                 <ButtonLink href="/blog" variant="ghost" size="sm">
                   Back to articles
                 </ButtonLink>
-                <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-brand-graphite/50">
+                <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#4A433C]">
                   {post.category}
                 </p>
                 <h1 className="font-serif text-4xl leading-[1.02] text-brand-graphite sm:text-6xl">
                   {post.title}
                   <span className="salmon-stop">.</span>
                 </h1>
-                <div className="flex flex-wrap gap-4 font-mono text-[11px] uppercase tracking-[0.16em] text-brand-graphite/55">
+                <div className="flex flex-wrap gap-4 font-mono text-[11px] uppercase tracking-[0.16em] text-[#4A433C]">
                   <span>{formatPublishedDate(post.published)}</span>
                   <span>&bull;</span>
                   <span>{post.readTime}</span>

@@ -68,7 +68,7 @@ export function SiteHeader({ session }: { session: Session | null }) {
       <div className="mx-auto flex max-w-[1180px] items-center justify-between px-6 py-4 sm:px-10 lg:px-12">
         <Link href="/" className="group text-brand-graphite">
           <span className="block font-serif text-lg leading-none">The Trichology Academy</span>
-          <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.22em] text-brand-graphite/50">
+          <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.22em] text-[#4A433C]">
             Lorraine Hawkins<span className="salmon-stop">.</span>
           </span>
         </Link>

@@ -39,7 +39,7 @@ export function SiteFooter() {
           <p className="font-serif text-2xl text-brand-graphite">
             The Trichology Academy<span className="salmon-stop">.</span>
           </p>
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-brand-graphite/50">
+          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#4A433C]">
             Lorraine Hawkins, trichologist
           </p>
           <p className="text-sm leading-relaxed text-brand-graphite/65">
@@ -61,7 +61,7 @@ export function SiteFooter() {
         <FooterColumn heading="Connect" links={footerLinks.connect} newTab />
       </Container>
       <div className="border-t border-brand-graphite/10">
-        <Container className="flex flex-col gap-3 py-6 text-xs text-brand-graphite/50 sm:flex-row sm:items-center sm:justify-between">
+        <Container className="flex flex-col gap-3 py-6 text-xs text-[#4A433C] sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; {new Date().getFullYear()} Lorraine Hawkins. All rights reserved.</p>
           <p>Built by Neural Network Group Limited.</p>
         </Container>
@@ -79,7 +79,7 @@ type FooterColumnProps = {
 function FooterColumn({ heading, links, newTab }: FooterColumnProps) {
   return (
     <div className="space-y-3">
-      <p className="text-xs uppercase tracking-[0.25em] text-brand-graphite/55">{heading}</p>
+      <p className="text-xs uppercase tracking-[0.25em] text-[#4A433C]">{heading}</p>
       <ul className="space-y-2 text-sm text-brand-graphite/70">
         {links.map((link) => (
           <li key={link.href}>

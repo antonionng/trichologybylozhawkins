@@ -44,7 +44,7 @@ export function HomeView({
       <section className="border-b border-brand-graphite/15">
         <Container className="grid gap-12 py-14 sm:py-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-end lg:gap-16 lg:py-24">
           <div className="editorial-rise space-y-8">
-            <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-brand-graphite/55">
+            <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#4A433C]">
               01 / The Trichology Academy
             </p>
             <h1 className="max-w-xl font-serif text-[3.1rem] leading-[0.92] text-brand-graphite sm:text-7xl">
@@ -72,7 +72,7 @@ export function HomeView({
                 See the courses
               </Link>
             </div>
-            <p className="max-w-md font-mono text-[11px] uppercase leading-relaxed tracking-[0.16em] text-brand-graphite/50">
+            <p className="max-w-md font-mono text-[11px] uppercase leading-relaxed tracking-[0.16em] text-[#4A433C]">
               Chair checks, quizzes and a one-page PDF. Not a video lesson.
             </p>
           </div>
@@ -89,7 +89,7 @@ export function HomeView({
                   className="aspect-[4/5] w-full object-cover object-top"
                 />
               </div>
-              <figcaption className="mt-3 font-mono text-[10px] uppercase tracking-[0.22em] text-brand-graphite/55">
+              <figcaption className="mt-3 font-mono text-[10px] uppercase tracking-[0.22em] text-[#4A433C]">
                 Lorraine Hawkins, trichologist. {formatClinicAddress(" · ")}
               </figcaption>
             </figure>
@@ -101,7 +101,7 @@ export function HomeView({
       <section className="border-b border-brand-graphite/15" id="offer">
         <Container className="grid gap-10 py-14 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:py-20">
           <div className="space-y-4">
-            <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-brand-graphite/55">02 / The lead course</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#4A433C]">02 / The lead course</p>
             <h2 className="font-serif text-4xl leading-none sm:text-5xl">
               Begin with the essentials
               <span className="salmon-stop">.</span>
@@ -115,7 +115,7 @@ export function HomeView({
               href="/education/salon-trichology-essentials"
               className="group grid gap-4 border-b border-brand-graphite/15 py-6 sm:grid-cols-[4rem_minmax(0,1fr)_auto] sm:items-baseline"
             >
-              <span className="font-mono text-xs tracking-[0.2em] text-brand-graphite/45">01</span>
+              <span className="font-mono text-xs tracking-[0.2em] text-[#4A433C]">01</span>
               <span>
                 <span className="block font-serif text-3xl leading-none group-hover:text-brand-navy">
                   {essentials?.title ?? "Salon Trichology Essentials"}
@@ -135,7 +135,7 @@ export function HomeView({
                 href={`/education/${course.slug}`}
                 className="group grid gap-4 border-b border-brand-graphite/15 py-5 sm:grid-cols-[4rem_minmax(0,1fr)_auto] sm:items-baseline"
               >
-                <span className="font-mono text-xs tracking-[0.2em] text-brand-graphite/45">
+                <span className="font-mono text-xs tracking-[0.2em] text-[#4A433C]">
                   {indexLabel(index + 1)}
                 </span>
                 <span>
@@ -161,7 +161,7 @@ export function HomeView({
       {quiz ? (
         <section className="border-b border-brand-graphite/15">
           <Container className="grid gap-6 py-12 sm:grid-cols-[8rem_minmax(0,1fr)_auto] sm:items-center sm:py-16">
-            <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-brand-graphite/55">03 / Free check</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#4A433C]">03 / Free check</p>
             <div>
               <h2 className="font-serif text-3xl leading-none">{quiz.title}</h2>
               {quiz.description ? (
@@ -182,7 +182,7 @@ export function HomeView({
         <Container className="py-14 lg:py-20">
           <div className="mb-8 flex items-end justify-between gap-6">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-brand-graphite/55">
+              <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#4A433C]">
                 {quiz ? "04" : "03"} / Knowledge Hub
               </p>
               <h2 className="mt-3 font-serif text-4xl leading-none">
@@ -201,8 +201,8 @@ export function HomeView({
                 href={`/blog/${post.slug}`}
                 className="group grid gap-3 border-b border-brand-graphite/15 py-5 sm:grid-cols-[4rem_8rem_minmax(0,1fr)] sm:items-baseline"
               >
-                <span className="font-mono text-xs tracking-[0.2em] text-brand-graphite/45">{indexLabel(index)}</span>
-                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-brand-graphite/45">
+                <span className="font-mono text-xs tracking-[0.2em] text-[#4A433C]">{indexLabel(index)}</span>
+                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#4A433C]">
                   {post.published}
                 </span>
                 <span>
@@ -222,7 +222,7 @@ export function HomeView({
       <section>
         <Container className="grid gap-8 py-14 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end lg:py-20">
           <div className="max-w-xl space-y-4">
-            <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-brand-graphite/55">Clinic</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#4A433C]">Clinic</p>
             <h2 className="font-serif text-4xl leading-none">
               Consultations in Knutsford
               <span className="salmon-stop">.</span>
