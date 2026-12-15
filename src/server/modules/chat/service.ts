@@ -14,9 +14,11 @@ import { sendNewChatLeadEmail } from "@/server/modules/email/transactional";
 import { getOperationalAdminRecipients } from "@/server/modules/settings/notifications";
 import { getServerEnv } from "@/server/schema/env";
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
+function getOpenAI() {
+  return new OpenAI({
+    apiKey: process.env.OPENAI_API_KEY,
+  });
+}
 
 // Function definitions for OpenAI function calling
 const FUNCTION_DEFINITIONS = [
@@ -314,7 +316,7 @@ export async function streamChatCompletion(
   messages: OpenAI.Chat.ChatCompletionMessageParam[],
   conversationId: string
 ) {
-  const stream = await openai.chat.completions.create({
+  const stream = await getOpenAI().chat.completions.create({
     model: "gpt-4o-mini",
     messages,
     functions: FUNCTION_DEFINITIONS as any,
