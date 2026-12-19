@@ -34,7 +34,7 @@ async function getBlogPosts(): Promise<BlogHighlight[]> {
       return posts.map((post) => ({
         id: post.id,
         title: post.title,
-        excerpt: post.excerpt,
+        excerpt: listingExcerpt(post.excerpt),
         category: post.category,
         slug: post.slug,
         published: post.published,
@@ -45,7 +45,19 @@ async function getBlogPosts(): Promise<BlogHighlight[]> {
     // Use the bundled highlights when the CMS cannot be reached.
   }
 
-  return blogHighlights;
+  return blogHighlights.map((post) => ({ ...post, excerpt: listingExcerpt(post.excerpt) }));
+}
+
+function listingExcerpt(excerpt: string) {
+  const cleaned = excerpt
+    .replace(/^A calm, practical chair guide[^.]*\.\s*/i, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  const source = cleaned || excerpt.trim();
+  if (source.length <= 148) return source;
+  const cut = source.slice(0, 148);
+  const boundary = cut.lastIndexOf(" ");
+  return `${(boundary > 80 ? cut.slice(0, boundary) : cut).trim()}.`;
 }
 
 async function loadBlogPage(searchParams: BlogPageProps["searchParams"]) {
@@ -169,8 +181,8 @@ export default async function Blog({ searchParams }: BlogPageProps) {
               </h1>
               <p className="text-sm leading-relaxed text-brand-graphite/60">
                 Evidence-based articles on hair loss, scalp health, and
-                trichology practice, written by Lorraine from 18 years of
-                clinical experience.
+                trichology practice, written by Lorraine from over 25 years
+                in the hair industry.
               </p>
             </div>
 

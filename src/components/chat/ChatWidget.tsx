@@ -9,6 +9,7 @@ import clsx from "clsx";
 export function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [sessionId, setSessionId] = useState<string>("");
+  const [showLauncher, setShowLauncher] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const pathname = usePathname();
   const hideWidget = pathname?.startsWith("/dashboard");
@@ -23,6 +24,21 @@ export function ChatWidget() {
     }
     setSessionId(sid);
   }, [hideWidget]);
+
+  useEffect(() => {
+    if (hideWidget) return;
+    const update = () => {
+      const mobile = window.matchMedia("(max-width: 1023px)").matches;
+      setShowLauncher(!mobile || window.scrollY > 220 || isOpen);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [hideWidget, isOpen]);
 
   if (hideWidget) {
     return null;
@@ -106,7 +122,7 @@ export function ChatWidget() {
 
       {/* Chat Button */}
       <AnimatePresence>
-        {!isOpen && (
+        {!isOpen && showLauncher && (
           <motion.button
             initial={
               shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.8 }
@@ -123,7 +139,7 @@ export function ChatWidget() {
             onClick={toggleChat}
             className={clsx(
               "fixed z-50 flex items-center gap-3 rounded-full shadow-lg transition",
-              "bottom-6 right-6",
+              "bottom-4 right-3 lg:bottom-6 lg:right-6",
               "bg-[#28577F] px-5 py-4 text-white hover:bg-[#28577F]/90",
               "group"
             )}

@@ -23,7 +23,7 @@ export const metadata = buildPageMetadata({
 });
 
 const serviceMetrics = [
-  { value: "18+", label: "Years" },
+  { value: "25+", label: "Years" },
   { value: "Trusted", label: "By salons" },
   { value: "30+", label: "Sessions / year" },
 ];

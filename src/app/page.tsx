@@ -185,10 +185,18 @@ export default async function Home() {
     return <ClinicPageView />;
   }
 
-  const [{ courses }, featuredLead, posts] = await Promise.all([
+  const [{ courses, videos, products }, featuredLead, posts, workshops] = await Promise.all([
     getShowcaseData(),
     getHomepageFeaturedLead(),
     listPublishedBlogPosts().catch(() => []),
+    prisma.workshop
+      .findMany({
+        where: { status: "PUBLISHED" },
+        select: { slug: true, title: true, summary: true },
+        orderBy: { updatedAt: "desc" },
+        take: 3,
+      })
+      .catch(() => []),
   ]);
 
   return (
@@ -196,6 +204,13 @@ export default async function Home() {
       <JsonLd data={buildFaqJsonLd("/", faqItems)} />
       <HomeView
         courses={courses}
+        videos={videos}
+        products={(products as Array<{ slug: string; name?: string; title?: string; price: number }>).map((product) => ({
+          slug: product.slug,
+          name: product.name || product.title || product.slug,
+          price: Number(product.price),
+        }))}
+        workshops={workshops}
         posts={posts}
         quiz={
           featuredLead?.kind === "QUIZ"

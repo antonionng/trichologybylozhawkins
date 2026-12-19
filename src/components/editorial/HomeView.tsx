@@ -4,7 +4,8 @@ import { Container } from "@/components/layout/Container";
 import { ScalpFigure } from "@/components/editorial/ScalpFigure";
 import { photography } from "@/lib/visualAssets";
 import { formatClinicAddress } from "@/lib/siteContact";
-import type { CourseRow } from "@/components/sections/EducationShowcase";
+import type { CourseRow, VideoRow } from "@/components/sections/EducationShowcase";
+import { getActiveSeasonalFeature } from "@/lib/seasonalFeature";
 import type { PublishedBlogPost } from "@/server/content/publishedBlog";
 
 type QuizLead = {
@@ -28,11 +29,19 @@ export function HomeView({
   courses,
   posts,
   quiz,
+  videos,
+  products,
+  workshops,
 }: {
   courses: CourseRow[];
   posts: PublishedBlogPost[];
   quiz: QuizLead | null;
+  videos: VideoRow[];
+  products: Array<{ slug: string; name: string; price: number }>;
+  workshops: Array<{ slug: string; title: string; summary: string | null }>;
 }) {
+  const seasonal = getActiveSeasonalFeature();
+  const phaseOne = courses.find((course) => course.slug === "trichocare-phase-1") ?? null;
   const essentials =
     courses.find((course) => course.slug === "salon-trichology-essentials") ?? null;
   const essentialsPrice = money(essentials?.price);
@@ -72,8 +81,8 @@ export function HomeView({
                 See the courses
               </Link>
             </div>
-            <p className="max-w-md font-mono text-[11px] uppercase leading-relaxed tracking-[0.16em] text-[#4A433C]">
-              Chair checks, quizzes and a one-page PDF. Not a video lesson.
+            <p className="max-w-md text-sm leading-relaxed text-[#3A342C]">
+              Chair-side clinical training for working stylists: interactive chair checks and one-page reference guides.
             </p>
           </div>
 
@@ -219,6 +228,103 @@ export function HomeView({
         </Container>
       </section>
 
+      <section className="border-b border-brand-graphite/15">
+        <Container className="py-12 lg:py-16">
+          <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#4A433C]">{seasonal.eyebrow}</p>
+          <div className="mt-4 grid gap-6 border-t border-brand-graphite/20 pt-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+            <div className="max-w-2xl">
+              <h2 className="font-serif text-4xl leading-none">{seasonal.title}</h2>
+              <p className="mt-4 text-sm leading-relaxed text-[#3A342C]">{seasonal.body}</p>
+            </div>
+            <Link href={seasonal.href} className="inline-flex border border-brand-graphite px-5 py-3 text-sm hover:bg-brand-graphite hover:text-brand-ivory">
+              {seasonal.cta}
+            </Link>
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-b border-brand-graphite/15">
+        <Container className="grid gap-8 py-12 lg:grid-cols-3 lg:py-16">
+          <Link href="/education/salon-trichology-essentials" className="border-t border-brand-graphite/20 pt-4">
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#4A433C]">01</p>
+            <h2 className="mt-3 font-serif text-3xl leading-none">Stylists and salons</h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#3A342C]">Salon Trichology Essentials, salon workshops and on-site training.</p>
+          </Link>
+          <Link href="/education/trichocare-phase-1" className="border-t border-brand-graphite/20 pt-4">
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#4A433C]">02</p>
+            <h2 className="mt-3 font-serif text-3xl leading-none">Career changers</h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#3A342C]">
+              {phaseOne?.title ?? "Trichocare Phase 1"}, the training programme for people moving into trichology.
+            </p>
+          </Link>
+          <Link href="/clinic" className="border-t border-brand-graphite/20 pt-4">
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#4A433C]">03</p>
+            <h2 className="mt-3 font-serif text-3xl leading-none">Clinic and hair care</h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#3A342C]">Knutsford consultations and the Academy shop.</p>
+          </Link>
+        </Container>
+      </section>
+
+      {workshops.length > 0 ? (
+        <section className="border-b border-brand-graphite/15">
+          <Container className="py-12">
+            <div className="mb-6 flex items-end justify-between gap-4">
+              <h2 className="font-serif text-3xl">Salon workshops</h2>
+              <Link href="/education/workshops" className="text-sm underline underline-offset-4">All workshops</Link>
+            </div>
+            <div className="border-t border-brand-graphite/20">
+              {workshops.slice(0, 3).map((workshop) => (
+                <Link key={workshop.slug} href={`/education/workshops/${workshop.slug}`} className="block border-b border-brand-graphite/15 py-4">
+                  <span className="font-serif text-2xl">{workshop.title}</span>
+                  {workshop.summary ? <span className="mt-1 block text-sm text-[#3A342C]">{workshop.summary}</span> : null}
+                </Link>
+              ))}
+            </div>
+            <Link href="/contact?interest=workshop" className="mt-5 inline-flex text-sm underline underline-offset-4">
+              Message us to register interest
+            </Link>
+          </Container>
+        </section>
+      ) : null}
+
+      {videos.length > 0 ? (
+        <section className="border-b border-brand-graphite/15">
+          <Container className="py-12">
+            <div className="mb-6 flex items-end justify-between gap-4">
+              <h2 className="font-serif text-3xl">Bite-size courses</h2>
+              <Link href="/education/videos" className="text-sm underline underline-offset-4">All bite-size courses</Link>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-3">
+              {videos.slice(0, 3).map((video) => (
+                <Link key={video.id} href={`/education/videos/${video.slug}`} className="border border-brand-graphite/15 p-4">
+                  <span className="font-serif text-2xl leading-none">{video.title}</span>
+                  <span className="mt-3 block font-mono text-xs tracking-[0.14em]">{money(video.price) ?? "View"}</span>
+                </Link>
+              ))}
+            </div>
+          </Container>
+        </section>
+      ) : null}
+
+      {products.length > 0 ? (
+        <section className="border-b border-brand-graphite/15">
+          <Container className="py-12">
+            <div className="mb-6 flex items-end justify-between gap-4">
+              <h2 className="font-serif text-3xl">Academy shop</h2>
+              <Link href="/shop" className="text-sm underline underline-offset-4">Visit the shop</Link>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {products.slice(0, 4).map((product) => (
+                <Link key={product.slug} href={`/shop/${product.slug}`} className="border-t border-brand-graphite/20 pt-3">
+                  <span className="block text-sm">{product.name}</span>
+                  <span className="mt-2 block font-mono text-xs">{money(product.price)}</span>
+                </Link>
+              ))}
+            </div>
+          </Container>
+        </section>
+      ) : null}
+
       <section>
         <Container className="grid gap-8 py-14 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end lg:py-20">
           <div className="max-w-xl space-y-4">
@@ -232,8 +338,8 @@ export function HomeView({
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:items-end">
-            <Link href="/education/salon-trichology-essentials" className="inline-flex bg-brand-graphite px-6 py-3.5 text-sm text-brand-ivory hover:bg-brand-navy">
-              {essentialsPrice ? `Enrol for ${essentialsPrice}` : "Enrol"}
+            <Link href="/contact?interest=clinic" className="inline-flex bg-brand-graphite px-6 py-3.5 text-sm text-brand-ivory hover:bg-brand-navy">
+              Enquire about a consultation
             </Link>
             <Link href="/clinic" className="text-sm underline decoration-brand-graphite/30 underline-offset-4">
               Clinic details

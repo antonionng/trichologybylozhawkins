@@ -284,7 +284,7 @@ export default async function VideoCatalogPage() {
               </blockquote>
               <div className="space-y-0.5">
                 <p className="text-sm font-semibold text-brand-graphite">Lorraine Hawkins</p>
-                <p className="text-xs text-brand-graphite/50">Fellow, Institute of Trichologists &middot; 18 years clinical practice</p>
+                <p className="text-xs text-brand-graphite/50">Qualified trichologist, Tricocare</p>
               </div>
             </div>
           </div>
@@ -298,7 +298,7 @@ export default async function VideoCatalogPage() {
             <div className="space-y-2">
               <h2 className="font-display text-lg text-brand-graphite">Built by a practising clinician</h2>
               <p className="max-w-xl text-sm leading-relaxed text-brand-graphite/60">
-                Every module is drawn from 18 years of clinical experience. Lorraine teaches what she sees in practice &mdash; real presentations, evidence-based guidance, practical language you can use with clients.
+                Every module is drawn from over 25 years in the hair industry. Lorraine teaches what she sees in practice: real presentations, evidence-based guidance, and practical language you can use with clients.
               </p>
               <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-brand-graphite/50">
                 {["Evidence-based", "Clinically grounded", "Practical frameworks", "Unlimited rewatches"].map((t) => (

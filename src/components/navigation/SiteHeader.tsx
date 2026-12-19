@@ -7,8 +7,6 @@ import clsx from "clsx";
 import { ButtonLink } from "@/components/ui/Button";
 import { usePathname } from "next/navigation";
 import { useShopCart } from "@/components/shop/CartProvider";
-import { FEATURED_PUBLIC_QUIZ_HREF, FEATURED_PUBLIC_QUIZ_NAV_LABEL } from "@/lib/publicQuiz";
-
 interface Session {
   uid: string;
   role: "ADMIN" | "LEARNER";
@@ -22,34 +20,48 @@ type NavItem = {
 };
 
 const navItems: NavItem[] = [
-  { href: "/shop", label: "Shop" },
   {
-    href: "/education",
-    label: "Education",
+    href: "/education/salon-trichology-essentials",
+    label: "Stylists and salons",
     children: [
-      { href: "/education/videos", label: "Clinical modules" },
-      { href: "/education#courses", label: "Training Courses" },
-      { href: "/education#workshops", label: "In-Person Workshops" },
-      { href: FEATURED_PUBLIC_QUIZ_HREF, label: FEATURED_PUBLIC_QUIZ_NAV_LABEL },
-      { href: "/blog", label: "Knowledge Hub" },
+      { href: "/education/salon-trichology-essentials", label: "Salon Trichology Essentials" },
+      { href: "/education/workshops", label: "Salon workshops" },
+      { href: "/services", label: "On-site training" },
+      { href: "/education/videos", label: "Bite-size courses" },
     ],
   },
-  { href: "/clinic", label: "Clinic" },
+  {
+    href: "/education/trichocare-phase-1",
+    label: "Career changers",
+    children: [
+      { href: "/education/trichocare-phase-1", label: "Trichocare Phase 1" },
+      { href: "/contact?interest=trichocare-phase-1", label: "Register interest" },
+    ],
+  },
+  {
+    href: "/clinic",
+    label: "Clinic and hair care",
+    children: [
+      { href: "/clinic", label: "Knutsford clinic" },
+      { href: "/shop", label: "Academy shop" },
+      { href: "/contact?interest=clinic", label: "Consultation enquiry" },
+    ],
+  },
+  { href: "/blog", label: "Knowledge Hub" },
   { href: "/about", label: "About Lorraine" },
-  { href: "/contact", label: "Contact" },
 ];
 
 // Flatten for mobile
 const mobileLinks = [
   { href: "/", label: "Home" },
-  { href: "/shop", label: "Shop" },
-  { href: "/education", label: "Education" },
-  { href: "/education/videos", label: "Clinical modules" },
-  { href: "/education#courses", label: "Training Courses" },
-  { href: "/education#workshops", label: "In-Person Workshops" },
-  { href: FEATURED_PUBLIC_QUIZ_HREF, label: FEATURED_PUBLIC_QUIZ_NAV_LABEL },
+  { href: "/education/salon-trichology-essentials", label: "Stylists and salons" },
+  { href: "/education/workshops", label: "Salon workshops" },
+  { href: "/services", label: "On-site training" },
+  { href: "/education/videos", label: "Bite-size courses" },
+  { href: "/education/trichocare-phase-1", label: "Trichocare Phase 1" },
+  { href: "/clinic", label: "Knutsford clinic" },
+  { href: "/shop", label: "Academy shop" },
   { href: "/blog", label: "Knowledge Hub" },
-  { href: "/clinic", label: "Clinic" },
   { href: "/about", label: "About Lorraine" },
   { href: "/contact", label: "Contact" },
 ];
