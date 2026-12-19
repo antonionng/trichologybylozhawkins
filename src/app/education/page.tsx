@@ -482,7 +482,7 @@ export default async function Education() {
               Structured chair-side programmes
             </h2>
             <p className="text-sm leading-relaxed text-brand-graphite/60">
-              Online courses for stylists and salon teams. The live lessons are chair checks, quizzes and a one-page PDF.
+              Online courses for stylists and salon teams. Salon Trichology Essentials uses chair checks, quizzes and a one-page PDF.
             </p>
           </div>
 
