@@ -402,7 +402,9 @@ export default async function CourseDetailPage({ params }: { params: { slug: str
                 {priceSubline ? (
                   <p className="text-[10px] uppercase tracking-[0.3em] text-[#b67400] font-bold">Launch offer</p>
                 ) : (
-                  <p className="text-[10px] uppercase tracking-[0.4em] text-black/40 font-bold">Instant Enrollment</p>
+                  <p className="text-[10px] uppercase tracking-[0.4em] text-black/40 font-bold">
+                    {enquiryOnly ? "Register interest" : "Instant Enrollment"}
+                  </p>
                 )}
                 <div className="text-3xl font-bold text-black">{priceLabel}</div>
                 {priceSubline && (
@@ -475,13 +477,15 @@ export default async function CourseDetailPage({ params }: { params: { slug: str
                 </ul>
               </div>
 
-              <p className="text-center text-[10px] text-black/35 leading-relaxed px-4">
-                30-day money-back guarantee. No questions asked.
-              </p>
+              {enquiryOnly ? null : (
+                <p className="text-center text-[10px] text-black/35 leading-relaxed px-4">
+                  30-day money-back guarantee. No questions asked.
+                </p>
+              )}
             </Surface>
 
             {/* Bundle CTA for Phase 1 + Clinical Practice */}
-            {bundleOffer && (
+            {bundleOffer && !enquiryOnly && (
               <Link
                 href={bundleOffer.bundleHref}
                 className="block rounded-2xl border-2 border-[#b67400]/30 bg-[#fab826]/10 px-5 py-4 text-center transition hover:border-[#b67400]/50 hover:bg-[#fab826]/15"

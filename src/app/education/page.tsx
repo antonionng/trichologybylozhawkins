@@ -278,7 +278,7 @@ export default async function Education() {
               <span className="salmon-stop">.</span>
             </h1>
             <p className="max-w-lg text-base leading-relaxed text-brand-graphite/70">
-              Courses for UK stylists and salon owners, taught by Lorraine Hawkins. Start with Salon Trichology Essentials. Each course uses chair checks, quizzes and a one-page PDF.
+              Courses for UK stylists, salon owners and career changers, taught by Lorraine Hawkins. Start with Salon Trichology Essentials.
             </p>
             <div className="flex flex-wrap gap-3">
               <ButtonLink href="/education/salon-trichology-essentials" size="lg" variant="primary">

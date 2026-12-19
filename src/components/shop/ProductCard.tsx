@@ -21,7 +21,9 @@ export function ProductCard({ product }: { product: ShopProductCardData }) {
       {product.imageUrl ? (
         <Image src={product.imageUrl} alt={product.name} width={500} height={360} className="h-48 w-full object-cover" />
       ) : (
-        <div className="h-48 w-full bg-black/5" />
+        <div className="flex h-48 w-full items-end bg-brand-ivory p-4">
+          <p className="font-serif text-2xl leading-none text-brand-graphite">{product.name}</p>
+        </div>
       )}
       <div className="space-y-3 p-4">
         <div>

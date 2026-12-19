@@ -4,6 +4,7 @@ import { prisma } from "@/server/db/client";
 import type { VideoRow, CourseRow } from "@/components/sections/EducationShowcase";
 import { HomeView } from "@/components/editorial/HomeView";
 import { listPublishedBlogPosts } from "@/server/content/publishedBlog";
+import { listingExcerpt } from "@/lib/listingExcerpt";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { isClinicMarketingHost } from "@/lib/siteHost";
 import { ClinicPageView } from "@/components/clinic/ClinicPageView";
@@ -211,7 +212,7 @@ export default async function Home() {
           price: Number(product.price),
         }))}
         workshops={workshops}
-        posts={posts}
+        posts={posts.map((post) => ({ ...post, excerpt: listingExcerpt(post.excerpt) }))}
         quiz={
           featuredLead?.kind === "QUIZ"
             ? {

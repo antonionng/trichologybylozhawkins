@@ -1,6 +1,6 @@
 export function ScalpFigure() {
   return (
-    <figure className="border-t border-brand-graphite/15 pt-4">
+    <figure className="border-t border-brand-graphite/15 pt-4 pr-14 lg:pr-0">
       <svg viewBox="0 0 280 160" className="h-auto w-full text-brand-graphite" aria-hidden="true">
         <g fill="none" stroke="currentColor" strokeWidth="1.15">
           <ellipse className="editorial-draw" pathLength="1" cx="92" cy="82" rx="42" ry="50" />

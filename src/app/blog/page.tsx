@@ -13,6 +13,7 @@ import {
   parseBlogPage,
 } from "@/lib/blogCatalog";
 import { getTopicAccent } from "@/lib/topicAccents";
+import { listingExcerpt } from "@/lib/listingExcerpt";
 import { buildPageMetadata } from "@/lib/seo";
 import { listPublishedBlogPosts } from "@/server/content/publishedBlog";
 
@@ -48,17 +49,6 @@ async function getBlogPosts(): Promise<BlogHighlight[]> {
   return blogHighlights.map((post) => ({ ...post, excerpt: listingExcerpt(post.excerpt) }));
 }
 
-function listingExcerpt(excerpt: string) {
-  const cleaned = excerpt
-    .replace(/^A calm, practical chair guide[^.]*\.\s*/i, "")
-    .replace(/\s+/g, " ")
-    .trim();
-  const source = cleaned || excerpt.trim();
-  if (source.length <= 148) return source;
-  const cut = source.slice(0, 148);
-  const boundary = cut.lastIndexOf(" ");
-  return `${(boundary > 80 ? cut.slice(0, boundary) : cut).trim()}.`;
-}
 
 async function loadBlogPage(searchParams: BlogPageProps["searchParams"]) {
   const resolved = searchParams ? await searchParams : {};
@@ -166,7 +156,7 @@ export default async function Blog({ searchParams }: BlogPageProps) {
         ]}
       />
       {/* Hero */}
-      <section className="border-b border-brand-graphite/15">
+      <section className="relative overflow-hidden border-b border-brand-graphite/15">
         <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-brand-salmon/[0.04]" />
 
         <Container className="relative pb-10 pt-14 sm:pb-12 sm:pt-20">

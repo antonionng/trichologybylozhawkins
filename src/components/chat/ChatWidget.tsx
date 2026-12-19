@@ -140,7 +140,7 @@ export function ChatWidget() {
             className={clsx(
               "fixed z-50 flex items-center gap-3 rounded-full shadow-lg transition",
               "bottom-4 right-3 lg:bottom-6 lg:right-6",
-              "bg-[#28577F] px-5 py-4 text-white hover:bg-[#28577F]/90",
+              "bg-[#28577F] p-3 text-white hover:bg-[#28577F]/90 lg:px-5 lg:py-4",
               "group"
             )}
             aria-label="Open chat"

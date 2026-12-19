@@ -22,7 +22,7 @@ type NavItem = {
 const navItems: NavItem[] = [
   {
     href: "/education/salon-trichology-essentials",
-    label: "Stylists and salons",
+    label: "Stylists",
     children: [
       { href: "/education/salon-trichology-essentials", label: "Salon Trichology Essentials" },
       { href: "/education/workshops", label: "Salon workshops" },
@@ -32,7 +32,7 @@ const navItems: NavItem[] = [
   },
   {
     href: "/education/trichocare-phase-1",
-    label: "Career changers",
+    label: "Careers",
     children: [
       { href: "/education/trichocare-phase-1", label: "Trichocare Phase 1" },
       { href: "/contact?interest=trichocare-phase-1", label: "Register interest" },
@@ -40,7 +40,7 @@ const navItems: NavItem[] = [
   },
   {
     href: "/clinic",
-    label: "Clinic and hair care",
+    label: "Clinic",
     children: [
       { href: "/clinic", label: "Knutsford clinic" },
       { href: "/shop", label: "Academy shop" },
@@ -86,7 +86,7 @@ export function SiteHeader({ session }: { session: Session | null }) {
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden items-center gap-1 font-mono text-[11px] uppercase tracking-[0.16em] text-brand-graphite/70 lg:flex">
+        <nav className="hidden items-center gap-1 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.14em] text-brand-graphite/70 lg:flex">
           {navItems.map((item) =>
             item.children ? (
               <DropdownNavItem key={item.label} item={item} pathname={pathname} />
