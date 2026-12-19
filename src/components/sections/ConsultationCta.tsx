@@ -30,7 +30,7 @@ export function ConsultationCta() {
             </ButtonLink>
             <p className="text-sm font-semibold text-brand-sage">Need a personal consultation?</p>
             <p className="text-sm leading-relaxed text-brand-graphite/75">
-              In-person hair and scalp visits are in Knutsford. Booking is by enquiry or phone, with a reply within 24–48 hours.
+              In-person hair and scalp visits are in Knutsford. Booking is by enquiry or phone, with a reply within 24 to 48 hours.
             </p>
             <ButtonLink href="/clinic" variant="ghost" size="md">
               Knutsford clinic

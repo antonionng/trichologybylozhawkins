@@ -12,7 +12,7 @@ export const siteContact = {
   consultationDaysLabel: "Wednesday and Thursday",
   consultationHoursLabel: "10am–5pm GMT",
   consultationHoursShort: "Wed–Thu · 10am–5pm GMT",
-  enquiryResponseLabel: "24–48 hours",
+  enquiryResponseLabel: "24 to 48 hours",
 } as const;
 
 export const clinicHours = [

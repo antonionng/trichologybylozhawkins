@@ -57,7 +57,7 @@ export function HomeHero() {
         <div className="space-y-6">
           <div className="space-y-3">
             <span className="inline-flex items-center text-xs uppercase tracking-[0.5em] text-brand-graphite/55">
-              Lorraine Hawkins — Trichologist
+              Lorraine Hawkins, Trichologist
             </span>
             <h1 className="font-display text-4xl leading-tight text-brand-graphite sm:text-[2.95rem]">
               Clinical trichology education

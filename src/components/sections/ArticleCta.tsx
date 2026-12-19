@@ -65,7 +65,7 @@ const categoryConfig: Record<string, CategoryCtaConfig> = {
   "Wellness": {
     headline: "Your hair health journey starts here",
     description:
-      "Whether you're dealing with hair loss, scalp concerns, or just want to understand your hair better — Lorraine can help.",
+      "Whether you're dealing with hair loss, scalp concerns, or just want to understand your hair better, Lorraine can help.",
     primaryCta: { label: "Book a consultation", href: "/contact" },
     secondaryCta: { label: "Learn more about hair health", href: "/education/videos" },
   },

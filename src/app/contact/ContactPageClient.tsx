@@ -11,8 +11,8 @@ import { clinicHours, formatClinicAddress, siteContact, siteContactLinks } from 
 import { buildContactPagePrefill } from "@/lib/scalpQuizContactPrefill";
 
 const responseInsights = [
-  { value: "24–48h", label: "Response" },
-  { value: "Wed–Thu", label: "Consultations" },
+  { value: "24 to 48h", label: "Response" },
+  { value: "Wed to Thu", label: "Consultations" },
   { value: "UK, EU & US", label: "Regions" },
 ];
 
