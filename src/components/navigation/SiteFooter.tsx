@@ -5,6 +5,7 @@ import { Container } from "@/components/layout/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { usePathname } from "next/navigation";
 import { formatClinicAddress, siteContact, siteContactLinks } from "@/lib/siteContact";
+import { BrandLockup } from "@/components/brand/BrandLockup";
 
 const footerLinks = {
   education: [
@@ -36,12 +37,7 @@ export function SiteFooter() {
     <footer className="border-t border-brand-graphite/15 bg-brand-ivory">
       <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-4 lg:col-span-1">
-          <p className="font-serif text-2xl text-brand-graphite">
-            The Trichology Academy<span className="salmon-stop">.</span>
-          </p>
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#4A433C]">
-            Lorraine Hawkins, trichologist
-          </p>
+          <BrandLockup size="footer" />
           <p className="text-sm leading-relaxed text-brand-graphite/65">
             Chair-side trichology training for UK stylists and salon owners. Consultations in Knutsford.
           </p>

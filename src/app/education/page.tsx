@@ -270,7 +270,7 @@ export default async function Education() {
       />
       {/* ── Hero ────────────────────────────────────────────────────────── */}
       <section className="border-b border-brand-graphite/15">
-        <Container className="grid gap-10 py-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.8fr)] lg:items-end lg:py-20">
+        <Container className="grid gap-10 py-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.8fr)] lg:items-start lg:py-14">
           <div className="editorial-rise space-y-6">
             <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-brand-graphite/55">Education</p>
             <h1 className="font-serif text-5xl leading-[0.95] text-brand-graphite sm:text-6xl">

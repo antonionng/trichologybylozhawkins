@@ -7,6 +7,7 @@ import clsx from "clsx";
 import { ButtonLink } from "@/components/ui/Button";
 import { usePathname } from "next/navigation";
 import { useShopCart } from "@/components/shop/CartProvider";
+import { BrandLockup } from "@/components/brand/BrandLockup";
 interface Session {
   uid: string;
   role: "ADMIN" | "LEARNER";
@@ -78,11 +79,8 @@ export function SiteHeader({ session }: { session: Session | null }) {
   return (
     <header className="sticky top-0 z-50 border-b border-brand-graphite/15 bg-brand-ivory/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-[1180px] items-center justify-between px-6 py-4 sm:px-10 lg:px-12">
-        <Link href="/" className="group text-brand-graphite">
-          <span className="block font-serif text-lg leading-none">The Trichology Academy</span>
-          <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.22em] text-[#4A433C]">
-            Lorraine Hawkins<span className="salmon-stop">.</span>
-          </span>
+        <Link href="/" className="group shrink-0 text-brand-graphite" aria-label="Trichology By Lorraine Hawkins">
+          <BrandLockup />
         </Link>
 
         {/* Desktop nav */}

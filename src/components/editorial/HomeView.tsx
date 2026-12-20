@@ -51,10 +51,10 @@ export function HomeView({
   return (
     <div className="bg-brand-ivory text-brand-graphite">
       <section className="border-b border-brand-graphite/15">
-        <Container className="grid gap-12 py-14 sm:py-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-end lg:gap-16 lg:py-24">
+        <Container className="grid gap-10 py-10 sm:py-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-start lg:gap-16 lg:py-14">
           <div className="editorial-rise space-y-8">
             <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#4A433C]">
-              01 / The Trichology Academy
+              01 / Trichology By Lorraine Hawkins
             </p>
             <h1 className="max-w-xl font-serif text-[3.1rem] leading-[0.92] text-brand-graphite sm:text-7xl">
               Chair-side trichology for{" "}
@@ -231,7 +231,7 @@ export function HomeView({
       <section className="border-b border-brand-graphite/15">
         <Container className="py-12 lg:py-16">
           <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#4A433C]">{seasonal.eyebrow}</p>
-          <div className="mt-4 grid gap-6 border-t border-brand-graphite/20 pt-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+          <div className="mt-4 grid gap-6 border-t border-brand-graphite/20 pt-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start">
             <div className="max-w-2xl">
               <h2 className="font-serif text-4xl leading-none">{seasonal.title}</h2>
               <p className="mt-4 text-sm leading-relaxed text-[#3A342C]">{seasonal.body}</p>
@@ -326,7 +326,7 @@ export function HomeView({
       ) : null}
 
       <section>
-        <Container className="grid gap-8 py-14 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end lg:py-20">
+        <Container className="grid gap-8 py-14 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start lg:py-20">
           <div className="max-w-xl space-y-4">
             <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#4A433C]">Clinic</p>
             <h2 className="font-serif text-4xl leading-none">
