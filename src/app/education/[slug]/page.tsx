@@ -121,10 +121,9 @@ export default async function CourseDetailPage({ params }: { params: { slug: str
   const course = await getCourseBySlug(params.slug);
   if (!course) notFound();
 
-  const [quizzesRaw, enrollmentCount] = await Promise.all([
-    getCourseQuizzes(course.id),
-    prisma.enrollment.count({ where: { courseId: course.id, status: "ACTIVE" } }),
-  ]);
+  const quizzesRaw = await getCourseQuizzes(course.id);
+  const enquiryOnly = course.slug === "trichocare-phase-1" || (course.sessions?.length ?? 0) > 0;
+  const enquiryHref = `/contact?interest=${encodeURIComponent(course.slug)}`;
 
   const quizzes = await Promise.all(
     quizzesRaw.map(async (q) => ({
@@ -170,10 +169,6 @@ export default async function CourseDetailPage({ params }: { params: { slug: str
         sum + (m.lessons ?? []).filter((l: any) => l.downloadableId).length,
       0
     );
-  const hasVideos = (course.modules ?? []).some((m: any) =>
-    (m.lessons ?? []).some((l: any) => l.videoUrl)
-  );
-
   return (
     <>
       <JsonLd
@@ -206,7 +201,7 @@ export default async function CourseDetailPage({ params }: { params: { slug: str
         />
       ) : null}
       <main>
-      <PageSection tone="sand" texture="linen" collage={{ parallax: true }}>
+      <PageSection tone="transparent" className="border-b border-brand-graphite/10">
         <Container className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.6fr)] lg:items-start">
           <div className="space-y-12">
             {/* Hero Section */}
@@ -313,7 +308,7 @@ export default async function CourseDetailPage({ params }: { params: { slug: str
                   lessons: (m.lessons ?? []).map((l: any) => ({
                     id: l.id,
                     title: l.title,
-                    hasVideo: !!l.videoUrl,
+                    hasVideo: false,
                     hasDownload: !!l.downloadableId,
                   })),
                 }))}
@@ -392,8 +387,13 @@ export default async function CourseDetailPage({ params }: { params: { slug: str
                 />
               </Surface>
             ) : (
-              <div className="aspect-square rounded-glass-lg bg-[#fab826]/10 border-2 border-dashed border-[#fab826]/20 flex items-center justify-center p-8 text-center">
-                <p className="text-sm text-[#b67400]/60 uppercase tracking-widest font-bold">Visual Preview<br/>Coming Soon</p>
+              <div className="border border-brand-graphite/15 bg-brand-ivory p-6">
+                <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#4A433C]">Course</p>
+                <p className="mt-3 font-serif text-3xl leading-none text-brand-graphite">{course.title}</p>
+                <p className="mt-4 text-sm leading-relaxed text-[#3A342C]">
+                  {course.subtitle || "Chair-side trichology training with Lorraine Hawkins."}
+                </p>
+                <p className="mt-6 font-mono text-sm tracking-[0.12em] text-brand-navy">{priceLabel}</p>
               </div>
             )}
 
@@ -402,21 +402,25 @@ export default async function CourseDetailPage({ params }: { params: { slug: str
                 {priceSubline ? (
                   <p className="text-[10px] uppercase tracking-[0.3em] text-[#b67400] font-bold">Launch offer</p>
                 ) : (
-                  <p className="text-[10px] uppercase tracking-[0.4em] text-black/40 font-bold">Instant Enrollment</p>
+                  <p className="text-[10px] uppercase tracking-[0.4em] text-black/40 font-bold">
+                    {enquiryOnly ? "Register interest" : "Instant Enrollment"}
+                  </p>
                 )}
                 <div className="text-3xl font-bold text-black">{priceLabel}</div>
                 {priceSubline && (
                   <p className="text-sm text-black/50">{priceSubline}</p>
                 )}
-                {enrollmentCount > 0 && (
-                  <p className="text-xs text-black/50">
-                    {enrollmentCount} {enrollmentCount === 1 ? "learner" : "learners"} enrolled
-                  </p>
-                )}
               </div>
 
               <div className="hidden space-y-4 lg:block">
-                {bundleOffer ? (
+                {enquiryOnly ? (
+                  <Link
+                    href={enquiryHref}
+                    className="inline-flex w-full items-center justify-center bg-brand-graphite px-6 py-3 text-sm text-brand-ivory transition hover:bg-brand-navy"
+                  >
+                    Message us to register interest
+                  </Link>
+                ) : bundleOffer ? (
                   <CourseBundleChoice
                     mode="modal"
                     triggerLabel="Start Course"
@@ -447,23 +451,24 @@ export default async function CourseDetailPage({ params }: { params: { slug: str
                       <span>{totalLessons} structured lessons</span>
                     </li>
                   )}
-                  {hasVideos && (
-                    <li className="flex items-center gap-3 text-sm text-black/70">
-                      <svg className="h-4 w-4 shrink-0 text-[#b67400]" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="m15.75 10.5 4.72-4.72a.75.75 0 0 1 1.28.53v11.38a.75.75 0 0 1-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25h-9A2.25 2.25 0 0 0 2.25 7.5v9a2.25 2.25 0 0 0 2.25 2.25Z" /></svg>
-                      <span>{duration} of video content</span>
-                    </li>
-                  )}
-                  {totalDownloads > 0 && (
-                    <li className="flex items-center gap-3 text-sm text-black/70">
-                      <svg className="h-4 w-4 shrink-0 text-[#b67400]" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>
-                      <span>{totalDownloads} downloadable {totalDownloads === 1 ? "resource" : "resources"}</span>
-                    </li>
-                  )}
-                  {quizzes.length > 0 && (
-                    <li className="flex items-center gap-3 text-sm text-black/70">
-                      <svg className="h-4 w-4 shrink-0 text-[#b67400]" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
-                      <span>{quizzes.length} graded {quizzes.length === 1 ? "quiz" : "quizzes"}</span>
-                    </li>
+                  {course.slug === "salon-trichology-essentials" ? (
+                    <>
+                      <li className="text-sm text-[#3A342C]">Interactive chair checks, as quizzes</li>
+                      <li className="text-sm text-[#3A342C]">One-page clinical reference guides, as PDFs</li>
+                    </>
+                  ) : (
+                    <>
+                      {totalDownloads > 0 && (
+                        <li className="text-sm text-[#3A342C]">
+                          {totalDownloads} downloadable {totalDownloads === 1 ? "guide" : "guides"}
+                        </li>
+                      )}
+                      {quizzes.length > 0 && (
+                        <li className="text-sm text-[#3A342C]">
+                          {quizzes.length} chair-check {quizzes.length === 1 ? "quiz" : "quizzes"}
+                        </li>
+                      )}
+                    </>
                   )}
                   <li className="flex items-center gap-3 text-sm text-black/70">
                     <svg className="h-4 w-4 shrink-0 text-[#b67400]" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" /></svg>
@@ -472,13 +477,15 @@ export default async function CourseDetailPage({ params }: { params: { slug: str
                 </ul>
               </div>
 
-              <p className="text-center text-[10px] text-black/35 leading-relaxed px-4">
-                30-day money-back guarantee. No questions asked.
-              </p>
+              {enquiryOnly ? null : (
+                <p className="text-center text-[10px] text-black/35 leading-relaxed px-4">
+                  30-day money-back guarantee. No questions asked.
+                </p>
+              )}
             </Surface>
 
             {/* Bundle CTA for Phase 1 + Clinical Practice */}
-            {bundleOffer && (
+            {bundleOffer && !enquiryOnly && (
               <Link
                 href={bundleOffer.bundleHref}
                 className="block rounded-2xl border-2 border-[#b67400]/30 bg-[#fab826]/10 px-5 py-4 text-center transition hover:border-[#b67400]/50 hover:bg-[#fab826]/15"
@@ -515,7 +522,8 @@ export default async function CourseDetailPage({ params }: { params: { slug: str
       <EducationCourseStickyCta
         courseTitle={course.title}
         courseSlug={course.slug}
-        bundleOffer={bundleOffer}
+        bundleOffer={enquiryOnly ? null : bundleOffer}
+        enquiryHref={enquiryOnly ? enquiryHref : null}
       />
       </main>
     </>

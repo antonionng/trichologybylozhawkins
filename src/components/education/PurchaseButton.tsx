@@ -45,7 +45,7 @@ export function PurchaseButton({
       onClick={handlePurchase}
       disabled={loading}
     >
-      {loading ? "Enrolling..." : `Enrol — ${label}`}
+      {loading ? "Enrolling..." : `Enrol for ${label}`}
     </Button>
   );
 }

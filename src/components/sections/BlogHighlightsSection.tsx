@@ -31,7 +31,7 @@ export function BlogHighlightsSection({ posts }: Props) {
         <SectionHeading
           eyebrow="Knowledge Hub"
           title="Articles and insights"
-          description="Practical guides on hair loss, scalp health, and trichology — written from real clinical experience."
+          description="Practical guides on hair loss, scalp health, and trichology, written from real clinical experience."
           align="center"
         />
         <div className="grid gap-5 lg:grid-cols-3">

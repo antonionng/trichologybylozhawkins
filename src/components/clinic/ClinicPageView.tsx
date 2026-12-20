@@ -22,7 +22,7 @@ const consultSteps = [
     n: "1",
     title: "Send an enquiry or call",
     description:
-      "There is no online calendar. Use the enquiry form, email, or phone. Lorraine or the team reply within 24–48 hours to arrange a time.",
+      "There is no online calendar. Use the enquiry form, email, or phone. Lorraine or the team reply within 24 to 48 hours to arrange a time.",
   },
   {
     n: "2",
@@ -144,7 +144,7 @@ export function ClinicPageView() {
             </h2>
             <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-brand-graphite/60">
               Booking is by enquiry, not a self-serve calendar. Fees are confirmed when a time is
-              arranged — they are not listed here.
+              arranged. They are not listed here.
             </p>
           </div>
           <div className="grid gap-4 lg:grid-cols-3">

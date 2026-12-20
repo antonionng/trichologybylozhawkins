@@ -5,7 +5,7 @@ import { enrollInVideo } from "@/app/actions/education";
 
 export function VideoEnrollButton({
   videoProductId,
-  label = "Enroll — View Video",
+  label = "Enrol and view",
   className,
 }: {
   videoProductId: string;
@@ -36,7 +36,7 @@ export function VideoEnrollButton({
         "inline-flex w-full items-center justify-center rounded-xl bg-brand-graphite px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.25em] text-white transition hover:bg-brand-graphite/85 disabled:opacity-60"
       }
     >
-      {loading ? "Enrolling…" : label}
+      {loading ? "Enrolling..." : label}
     </button>
   );
 }

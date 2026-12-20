@@ -188,8 +188,8 @@ export default async function WorkshopDetailPage({
     .split("\n")
     .filter(Boolean);
 
-  const ctaHref = workshop.ctaHref || `/contact?intensive=${workshop.slug}`;
-  const ctaLabel = workshop.ctaLabel || "Reserve your place";
+  const ctaHref = `/contact?interest=${encodeURIComponent(workshop.slug)}`;
+  const ctaLabel = "Message us to register interest";
   const workshopPrice = parseDisplayedPrice(workshop.investment);
 
   return (

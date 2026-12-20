@@ -269,85 +269,55 @@ export default async function Education() {
         ]}
       />
       {/* ── Hero ────────────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-brand-sand/60 via-brand-linen/20 to-white">
-        <div className="absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full bg-brand-salmon/[0.04]" />
-        <div className="absolute -left-24 top-48 h-72 w-72 rounded-full bg-brand-sage/[0.04]" />
-
-        <Container className="relative pb-10 pt-16 sm:pb-14 sm:pt-20">
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-start">
-            <div className="space-y-5">
-              <span className="inline-block rounded-full bg-brand-salmon/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.4em] text-brand-salmon">
-                Education
-              </span>
-              <h1 className="font-display text-3xl leading-[1.15] text-brand-graphite sm:text-[2.5rem]">
-                Professional trichology education.
-                <br />
-                Built on 18 years of clinical experience.
-              </h1>
-              <p className="max-w-lg text-base leading-relaxed text-brand-graphite/65">
-                Video courses, structured training programs, and hands-on workshops &mdash; designed by Lorraine Hawkins to give hair professionals real clinical confidence.
-              </p>
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <ButtonLink href="#courses" size="lg" variant="primary">
-                  View Training Courses
-                </ButtonLink>
-                <ButtonLink href="/education/videos" variant="ghost" size="lg" icon={<span aria-hidden>&rarr;</span>}>
-                  Video Courses
-                </ButtonLink>
-              </div>
-              <div className="grid grid-cols-3 gap-3 pt-2">
-                {[
-                  { value: "18+", label: "Years practice" },
-                  { value: "2,400+", label: "Learners trained" },
-                  { value: "Evidence", label: "Based approach" },
-                ].map((m) => (
-                  <div key={m.label} className="rounded-xl border border-brand-graphite/8 bg-white p-3 text-center">
-                    <p className="font-display text-lg text-brand-graphite">{m.value}</p>
-                    <p className="text-[10px] uppercase tracking-[0.15em] text-brand-graphite/40">{m.label}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="hidden lg:block">
-              <div className="overflow-hidden rounded-2xl">
-                <Image
-                  src={photography.hero.src}
-                  alt={photography.hero.alt}
-                  width={600} height={780}
-                  className="h-full w-full object-cover saturate-[0.92] contrast-[1.05]"
-                  priority
-                />
-              </div>
+      <section className="border-b border-brand-graphite/15">
+        <Container className="grid gap-10 py-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.8fr)] lg:items-start lg:py-14">
+          <div className="editorial-rise space-y-6">
+            <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-brand-graphite/55">Education</p>
+            <h1 className="font-serif text-5xl leading-[0.95] text-brand-graphite sm:text-6xl">
+              Training for the salon <em className="italic text-brand-navy">chair</em>
+              <span className="salmon-stop">.</span>
+            </h1>
+            <p className="max-w-lg text-base leading-relaxed text-brand-graphite/70">
+              Courses for UK stylists, salon owners and career changers, taught by Lorraine Hawkins. Start with Salon Trichology Essentials.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <ButtonLink href="/education/salon-trichology-essentials" size="lg" variant="primary">
+                Salon Trichology Essentials
+              </ButtonLink>
+              <ButtonLink href="#courses" variant="ghost" size="lg">
+                All courses
+              </ButtonLink>
             </div>
           </div>
+          <figure className="editorial-rise editorial-rise-delay">
+            <div className="overflow-hidden border border-brand-graphite/15">
+              <Image
+                src={photography.hero.src}
+                alt={photography.hero.alt}
+                width={640}
+                height={760}
+                className="aspect-[4/5] w-full object-cover object-top"
+                priority
+              />
+            </div>
+            <figcaption className="mt-3 font-mono text-[10px] uppercase tracking-[0.22em] text-[#4A433C]">
+              Lorraine Hawkins, trichologist.
+            </figcaption>
+          </figure>
         </Container>
       </section>
 
       {freeSignupVideo ? <FreeAcademyVideoPromoSection lead={freeSignupVideo} /> : null}
 
       {/* ── Message from Lorraine ────────────────────────────────────────── */}
-      <section className="border-y border-brand-graphite/6 bg-gradient-to-br from-brand-mist/10 via-brand-sand/20 to-white py-10 sm:py-14">
+      <section className="border-b border-brand-graphite/15 py-10 sm:py-14">
         <Container>
-          <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center sm:flex-row sm:text-left">
-            <div className="shrink-0">
-              <Image
-                src={photography.hero.src}
-                alt={photography.hero.alt}
-                width={120}
-                height={120}
-                className="h-28 w-28 rounded-full object-cover shadow-md ring-4 ring-white"
-              />
-            </div>
-            <div className="space-y-3">
-              <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-brand-salmon">A message from Lorraine</p>
-              <blockquote className="text-base leading-relaxed text-brand-graphite/75 italic">
-                &ldquo;I&rsquo;ve spent nearly two decades working with clients and training practitioners. Everything I teach comes from what I&rsquo;ve seen in clinic &mdash; real presentations, real outcomes, real conversations. My goal is to give you the clinical knowledge and confidence to deliver exceptional care.&rdquo;
-              </blockquote>
-              <div className="space-y-0.5">
-                <p className="text-sm font-semibold text-brand-graphite">Lorraine Hawkins</p>
-                <p className="text-xs text-brand-graphite/50">Fellow, Institute of Trichologists &middot; Clinical Educator</p>
-              </div>
-            </div>
+          <div className="grid max-w-3xl gap-4 border-t border-brand-graphite/20 pt-6">
+            <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#4A433C]">From Lorraine</p>
+            <blockquote className="font-serif text-2xl leading-snug text-brand-graphite sm:text-3xl">
+              Everything I teach comes from the chair: what I see, how I explain it, and when I suggest a GP or another clinician.
+            </blockquote>
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#4A433C]">Lorraine Hawkins, trichologist</p>
           </div>
         </Container>
       </section>
@@ -356,14 +326,14 @@ export default async function Education() {
       <section className="py-10 sm:py-14" id="video-courses">
         <Container>
           <div className="mb-8 max-w-xl space-y-2">
-            <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-brand-salmon">
-              Video Courses
+            <span className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#4A433C]">
+              Clinical modules
             </span>
-            <h2 className="font-display text-2xl text-brand-graphite sm:text-3xl">
-              Condition-specific clinical training
+            <h2 className="font-serif text-3xl text-brand-graphite sm:text-4xl">
+              Conditions you see at the chair
             </h2>
             <p className="text-sm leading-relaxed text-brand-graphite/60">
-              Focused modules on the conditions your clients present with most. Deepen your clinical knowledge and confidently support every consultation.
+              Short modules on the presentations clients bring in. Use them beside the main courses, which are built from chair checks, quizzes and a one-page PDF.
             </p>
           </div>
 
@@ -425,7 +395,7 @@ export default async function Education() {
                       {video.highlights.length > 0 && (
                         <ul className="mt-auto space-y-1">
                           {video.highlights.map((h, i) => (
-                            <li key={i} className="flex items-start gap-1.5 text-[11px] text-brand-graphite/50">
+                            <li key={i} className="flex items-start gap-1.5 text-[11px] text-[#4A433C]">
                               <span className="mt-0.5 flex h-3 w-3 shrink-0 items-center justify-center rounded-full bg-brand-sage/12 text-[7px] font-bold text-brand-sage">&#10003;</span>
                               <span className="line-clamp-1">{h}</span>
                             </li>
@@ -441,7 +411,7 @@ export default async function Education() {
 
           <div className="mt-6 text-center">
             <ButtonLink href="/education/videos" variant="ghost" size="sm">
-              View all video courses &rarr;
+              View all clinical modules
             </ButtonLink>
           </div>
         </Container>
@@ -505,14 +475,14 @@ export default async function Education() {
       <section className="py-10 sm:py-14" id="courses">
         <Container>
           <div className="mb-8 max-w-xl space-y-2">
-            <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-brand-sage">
-              Training Courses
+            <span className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#4A433C]">
+              Courses
             </span>
-            <h2 className="font-display text-2xl text-brand-graphite sm:text-3xl">
-              Structured programs that build clinical confidence
+            <h2 className="font-serif text-3xl text-brand-graphite sm:text-4xl">
+              Structured chair-side programmes
             </h2>
             <p className="text-sm leading-relaxed text-brand-graphite/60">
-              Comprehensive online courses for trichologists, stylists, and clinic teams. Gain structured clinical frameworks, consultation skills, and evidence-based treatment knowledge.
+              Online courses for stylists and salon teams. Salon Trichology Essentials uses chair checks, quizzes and a one-page PDF.
             </p>
           </div>
 
@@ -592,7 +562,7 @@ export default async function Education() {
                           </p>
                         )}
                         {requiresLabel && (
-                          <p className="text-xs text-brand-graphite/50 line-clamp-1">
+                          <p className="text-xs text-[#4A433C] line-clamp-1">
                             <span className="font-semibold text-brand-graphite/60">Requires:</span> {requiresLabel}
                           </p>
                         )}

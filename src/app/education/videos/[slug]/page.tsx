@@ -468,7 +468,7 @@ export default async function VideoDetailPage({
               {/* Trust */}
               <div className="rounded-xl border border-brand-graphite/5 bg-brand-sand/30 p-4 space-y-1.5">
                 <p className="text-xs font-semibold text-brand-graphite">Created by Lorraine Hawkins</p>
-                <p className="text-[11px] leading-relaxed text-brand-graphite/50">18 years clinical experience. Evidence-based education designed for hair professionals.</p>
+                <p className="text-[11px] leading-relaxed text-brand-graphite/50">Over 25 years in the hair industry. Evidence-based education for hair professionals.</p>
                 <ButtonLink href="/about" variant="ghost" size="sm">About Lorraine &rarr;</ButtonLink>
               </div>
             </aside>

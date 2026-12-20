@@ -7,8 +7,7 @@ import clsx from "clsx";
 import { ButtonLink } from "@/components/ui/Button";
 import { usePathname } from "next/navigation";
 import { useShopCart } from "@/components/shop/CartProvider";
-import { FEATURED_PUBLIC_QUIZ_HREF, FEATURED_PUBLIC_QUIZ_NAV_LABEL } from "@/lib/publicQuiz";
-
+import { BrandLockup } from "@/components/brand/BrandLockup";
 interface Session {
   uid: string;
   role: "ADMIN" | "LEARNER";
@@ -22,34 +21,48 @@ type NavItem = {
 };
 
 const navItems: NavItem[] = [
-  { href: "/shop", label: "Shop" },
   {
-    href: "/education",
-    label: "Education",
+    href: "/education/salon-trichology-essentials",
+    label: "Stylists",
     children: [
-      { href: "/education/videos", label: "Video Courses" },
-      { href: "/education#courses", label: "Training Courses" },
-      { href: "/education#workshops", label: "In-Person Workshops" },
-      { href: FEATURED_PUBLIC_QUIZ_HREF, label: FEATURED_PUBLIC_QUIZ_NAV_LABEL },
-      { href: "/blog", label: "Knowledge Hub" },
+      { href: "/education/salon-trichology-essentials", label: "Salon Trichology Essentials" },
+      { href: "/education/workshops", label: "Salon workshops" },
+      { href: "/services", label: "On-site training" },
+      { href: "/education/videos", label: "Bite-size courses" },
     ],
   },
-  { href: "/clinic", label: "Clinic" },
+  {
+    href: "/education/trichocare-phase-1",
+    label: "Careers",
+    children: [
+      { href: "/education/trichocare-phase-1", label: "Trichocare Phase 1" },
+      { href: "/contact?interest=trichocare-phase-1", label: "Register interest" },
+    ],
+  },
+  {
+    href: "/clinic",
+    label: "Clinic",
+    children: [
+      { href: "/clinic", label: "Knutsford clinic" },
+      { href: "/shop", label: "Academy shop" },
+      { href: "/contact?interest=clinic", label: "Consultation enquiry" },
+    ],
+  },
+  { href: "/blog", label: "Knowledge Hub" },
   { href: "/about", label: "About Lorraine" },
-  { href: "/contact", label: "Contact" },
 ];
 
 // Flatten for mobile
 const mobileLinks = [
   { href: "/", label: "Home" },
-  { href: "/shop", label: "Shop" },
-  { href: "/education", label: "Education" },
-  { href: "/education/videos", label: "Video Courses" },
-  { href: "/education#courses", label: "Training Courses" },
-  { href: "/education#workshops", label: "In-Person Workshops" },
-  { href: FEATURED_PUBLIC_QUIZ_HREF, label: FEATURED_PUBLIC_QUIZ_NAV_LABEL },
+  { href: "/education/salon-trichology-essentials", label: "Stylists and salons" },
+  { href: "/education/workshops", label: "Salon workshops" },
+  { href: "/services", label: "On-site training" },
+  { href: "/education/videos", label: "Bite-size courses" },
+  { href: "/education/trichocare-phase-1", label: "Trichocare Phase 1" },
+  { href: "/clinic", label: "Knutsford clinic" },
+  { href: "/shop", label: "Academy shop" },
   { href: "/blog", label: "Knowledge Hub" },
-  { href: "/clinic", label: "Clinic" },
   { href: "/about", label: "About Lorraine" },
   { href: "/contact", label: "Contact" },
 ];
@@ -64,18 +77,14 @@ export function SiteHeader({ session }: { session: Session | null }) {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-brand-graphite/10 bg-brand-ivory backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-brand-graphite/15 bg-brand-ivory/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-[1180px] items-center justify-between px-6 py-4 sm:px-10 lg:px-12">
-        {/* Logo */}
-        <Link
-          href="/"
-          className="font-display text-sm uppercase tracking-[0.5em] text-brand-graphite hover:text-brand-graphite/80 transition-colors"
-        >
-          Lorraine Hawkins
+        <Link href="/" className="group shrink-0 text-brand-graphite" aria-label="Trichology By Lorraine Hawkins">
+          <BrandLockup />
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden items-center gap-1 text-sm text-brand-graphite/75 lg:flex">
+        <nav className="hidden items-center gap-1 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.14em] text-brand-graphite/70 lg:flex">
           {navItems.map((item) =>
             item.children ? (
               <DropdownNavItem key={item.label} item={item} pathname={pathname} />
@@ -126,8 +135,8 @@ export function SiteHeader({ session }: { session: Session | null }) {
               >
                 Login
               </Link>
-              <ButtonLink href="/education" size="sm" variant="secondary" textured>
-                Browse Training
+              <ButtonLink href="/education/salon-trichology-essentials" size="sm" variant="primary">
+                Essentials
               </ButtonLink>
             </>
           )}

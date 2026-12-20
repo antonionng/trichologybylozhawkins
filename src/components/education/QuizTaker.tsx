@@ -541,7 +541,7 @@ export function QuizTaker({
       result.resultCopy?.body ??
       (result.passed
         ? "You passed the assessment!"
-        : `You need ${quiz.passingScore}% to pass. Don’t give up — use the next steps below to improve quickly.`);
+        : `You need ${quiz.passingScore}% to pass. Don't give up. Use the next steps below to improve quickly.`);
     const nextSteps = Array.isArray(result.aiFeedback?.nextSteps) ? result.aiFeedback?.nextSteps : [];
 
     return (

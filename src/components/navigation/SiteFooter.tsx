@@ -5,10 +5,11 @@ import { Container } from "@/components/layout/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { usePathname } from "next/navigation";
 import { formatClinicAddress, siteContact, siteContactLinks } from "@/lib/siteContact";
+import { BrandLockup } from "@/components/brand/BrandLockup";
 
 const footerLinks = {
   education: [
-    { label: "Video Courses", href: "/education/videos" },
+    { label: "Clinical modules", href: "/education/videos" },
     { label: "Training Courses", href: "/education" },
     { label: "In-Person Workshops", href: "/education#workshops" },
     { label: "Knowledge Hub", href: "/blog" },
@@ -33,18 +34,14 @@ export function SiteFooter() {
     return null;
   }
   return (
-    <footer className="border-t border-brand-graphite/10 bg-brand-ivory">
+    <footer className="border-t border-brand-graphite/15 bg-brand-ivory">
       <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
-        {/* Brand column */}
         <div className="space-y-4 lg:col-span-1">
-          <p className="font-display text-lg text-brand-graphite">Lorraine Hawkins</p>
-          <p className="text-xs uppercase tracking-[0.2em] text-brand-graphite/50">
-            Trichologist · Educator · Practitioner
-          </p>
+          <BrandLockup size="footer" />
           <p className="text-sm leading-relaxed text-brand-graphite/65">
-            Clinical trichology education for hair professionals. Consultations in Knutsford.
+            Chair-side trichology training for UK stylists and salon owners. Consultations in Knutsford.
           </p>
-          <p className="text-sm text-brand-graphite/60">{formatClinicAddress()}</p>
+          <p className="text-sm text-[#3A342C]">{formatClinicAddress()}</p>
           <div className="flex flex-wrap gap-3">
             <ButtonLink href="/clinic" size="sm" variant="ghost" className="mt-2 w-fit">
               Clinic
@@ -60,7 +57,7 @@ export function SiteFooter() {
         <FooterColumn heading="Connect" links={footerLinks.connect} newTab />
       </Container>
       <div className="border-t border-brand-graphite/10">
-        <Container className="flex flex-col gap-3 py-6 text-xs text-brand-graphite/50 sm:flex-row sm:items-center sm:justify-between">
+        <Container className="flex flex-col gap-3 py-6 text-xs text-[#4A433C] sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; {new Date().getFullYear()} Lorraine Hawkins. All rights reserved.</p>
           <p>Built by Neural Network Group Limited.</p>
         </Container>
@@ -78,7 +75,7 @@ type FooterColumnProps = {
 function FooterColumn({ heading, links, newTab }: FooterColumnProps) {
   return (
     <div className="space-y-3">
-      <p className="text-xs uppercase tracking-[0.25em] text-brand-graphite/55">{heading}</p>
+      <p className="text-xs uppercase tracking-[0.25em] text-[#4A433C]">{heading}</p>
       <ul className="space-y-2 text-sm text-brand-graphite/70">
         {links.map((link) => (
           <li key={link.href}>

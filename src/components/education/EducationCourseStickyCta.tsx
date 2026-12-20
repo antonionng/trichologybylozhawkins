@@ -10,12 +10,14 @@ type EducationCourseStickyCtaProps = {
   courseTitle: string;
   courseSlug: string;
   bundleOffer: CourseBundleOffer | null;
+  enquiryHref?: string | null;
 };
 
 export function EducationCourseStickyCta({
   courseTitle,
   courseSlug,
   bundleOffer,
+  enquiryHref,
 }: EducationCourseStickyCtaProps) {
   const [bundleModalOpen, setBundleModalOpen] = useState(false);
 
@@ -40,7 +42,14 @@ export function EducationCourseStickyCta({
         <div>
           <p className="text-xs text-black/50 leading-tight">{courseTitle}</p>
         </div>
-        {bundleOffer ? (
+        {enquiryHref ? (
+          <Link
+            href={enquiryHref}
+            className="inline-flex items-center justify-center bg-brand-graphite px-5 py-2.5 text-xs text-brand-ivory"
+          >
+            Message us to register interest
+          </Link>
+        ) : bundleOffer ? (
           <CourseBundleChoice
             mode="modal"
             triggerLabel="Start Course"
